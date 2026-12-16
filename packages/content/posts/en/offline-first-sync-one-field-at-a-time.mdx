@@ -1,0 +1,127 @@
+---
+title: "Offline-first sync, one field at a time"
+description: "Why TAVRYN merges each field of a task on its own, ordered by a hybrid logical clock, instead of letting the last saved copy of the whole task win."
+date: 2026-12-17
+tags: [sync, offline-first, postgresql]
+draft: false
+translationKey: tavryn-field-sync
+---
+
+import rowVsCells from '../../assets/posts/offline-first-sync-one-field-at-a-time/row-vs-cells.svg';
+
+I'm on the metro with no signal and I rename a task on my phone. Earlier that morning, at my desk, I had moved the same task's due date to Friday on another device. Later both of them reach the internet. What should the task look like?
+
+The honest answer is "renamed, and due on Friday". Both edits were real, and they touched different things. Most simple sync setups give a different answer: whichever copy of the task was saved last wins, and the other edit quietly disappears. Nobody gets an error. The user just finds a due date they already fixed, back where it was.
+
+For TAVRYN this is not a side feature. Almost everything I plan to add later stands on sync, so I wanted it as universal and as correct as I could make it from the first day. It is the foundation, not something to patch later.
+
+TAVRYN is the task app I'm building, native on iPhone first. It has to work with no network at all, so this question came before almost everything else. This post is about how I answered it: a sync protocol of my own, where each field of a record merges on its own.
+
+## Why the whole record is the wrong unit
+
+"Last writer wins" is a fine rule. The problem is what it is applied to. If the unit is the whole task, then any two edits made offline on two devices conflict, even when one changed the title and the other changed the date. One of them has to lose.
+
+Make the unit smaller and most of those conflicts are gone. If the title and the due date are stored and compared separately, the phone's title and the desk's date simply both win. Only two edits to the same field still have to pick a winner, and there "the later one" is what people expect.
+
+So in TAVRYN a record isn't a row that moves as one piece. It is a set of cells.
+
+## A record is a set of cells
+
+Every field of every record is a cell, addressed by three things: the space it lives in (an account's data), the record's ID and the field's name. A cell holds a timestamp, the value and a flag that says whether the value is encrypted.
+
+```json
+{
+  "record_id": "01938c4e-9000-7000-8000-000000000001",
+  "cell_key": "title",
+  "hlc": "2026-12-03T09:00:01.000Z-0000-2222222222222222",
+  "enc": "none",
+  "payload": "\"Call Anna at 3\""
+}
+```
+
+A task is then just the cells that share a record ID: `title`, `due_date`, `priority` and so on, plus two cells the protocol owns. `_type` says what kind of record it is, and `_deleted` says whether it is in the bin. Record IDs are UUIDv7, so a device can create a record offline without asking anyone for an ID.
+
+This shape has a cost: the app has to put a task back together from its cells. On the phone, a module keeps a normal table per record type in step with the cells, so the screens read ordinary rows and never think about sync.
+
+<Figure wide src={rowVsCells} alt="Two offline edits to one task: the phone renames it at 09:14, the desk moves its due date to Friday at 09:05. Stored as one row, the phone's later copy wins and Friday is lost. Stored as cells, each field keeps its own stamp and both edits are kept." caption="The same two edits, merged as one row and as cells." />
+
+## Ordering edits without trusting the clock
+
+To say which of two edits to a cell is later, you need a timestamp you can compare. Phone clocks are not that. They drift, people set them by hand, and two edits in the same millisecond need an order too.
+
+TAVRYN uses a hybrid logical clock (HLC). Each stamp has three parts: the time in milliseconds, a counter and the ID of the device that made it.
+
+```text
+2026-12-03T09:00:00.000Z-0000-1111111111111111
+ time                     counter  node
+```
+
+Each device keeps the last stamp it issued. On a local write, it takes the later of that stamp's time and its own wall clock; if the time didn't move, it raises the counter. When it receives a change from someone else, it also moves past that change's stamp. So a device never issues a stamp earlier than anything it has already seen, even if its own clock is behind.
+
+A detail I like: every part has a fixed width and the hex is lowercase, so comparing two stamps as plain strings, byte by byte, gives the right order. No parsing in the hot path. The one trap is PostgreSQL, whose default collation does not compare byte by byte. The column has to be `COLLATE "C"`, or the database and the phone will disagree about which edit is later.
+
+A clock that is ahead is the other trap. If a phone thinks it is next week, its stamps would beat every honest edit for a week. So the server refuses any change stamped more than an hour ahead of its own clock. The phone then re-stamps those cells, which never left the device, from its last trusted stamp and sends them again. If its clock is still wrong, it asks the person to check the date and time.
+
+## One rule for merging
+
+With cells and stamps in place, the merge rule fits in one line: **a change replaces the stored cell only if its stamp is later.** An equal or earlier stamp is ignored, and the value itself is never compared.
+
+The server and every device apply the same rule. On the server, a push takes a lock on the space, reads the stored stamps for the cells it carries, and keeps only the changes that are later. Simplified, the decision looks like this:
+
+```ts
+for (const change of request.changes) {
+  const current = stored.get(cellId(change));
+  if (stampTime(change.hlc) > now + ONE_HOUR) reject(change, 'hlc_ahead');
+  else if (purged.has(change.record_id)) reject(change, 'purged');
+  else if (current !== undefined && !isLater(change.hlc, current)) ignore(change);
+  else accept(change); // stored, given the next server_seq
+}
+```
+
+Because the rule only looks at stamps, it does not care what order changes arrive in or how many times. A retry after a dropped connection is harmless: the second copy has the same stamp and is ignored. Every copy that has seen the same changes ends with the same cells. That property is the whole point, and it is the easiest one to break later without noticing, so it has its own tests (more on that below).
+
+Devices pull what they missed by a server sequence number, page by page. A WebSocket tells an open app that something new arrived, so it can pull right away instead of waiting for the next timer.
+
+## Deleting is just another cell
+
+Deletes are where sync designs usually get ugly, and the cell model helps here too. Deleting a task writes `_deleted: true`. Restoring it writes `_deleted: false`. It is an ordinary cell with an ordinary stamp, so a delete on one device and a restore on another end with whichever was later.
+
+One rule I made on purpose: **an edit never brings a deleted task back.** If my phone renames a task that my Mac already deleted, the rename is kept, but the task stays in Recently deleted. It shows the new title if I restore it. The alternative, where a stray edit resurrects things you threw away, felt worse.
+
+Thirty days after a delete, a device asks the server to purge the record for good. It sends the stamp of the `_deleted` cell it saw, and the server purges only if that stamp is still current. If another device restored the task in the meantime, the answer is `changed`, and the device shows the task again instead of erasing it.
+
+The server remembers purges for 90 days. A device that was offline longer than that might have missed one, so it sends what it has and then downloads everything again. Up to 90 days away, it just catches up.
+
+## The server never reads a value
+
+The server stores each value as bytes and gives the same bytes back. It never parses them. The only things it compares are the record ID, the field name and the stamp, and the purge check only compares a stamp too.
+
+That was deliberate. End-to-end encryption is a concrete plan for a later version of the protocol, not a maybe. The `enc` field already exists for it, and a sealed value will travel through the same server untouched, because the server never needed to read it in the first place.
+
+## Why I didn't use a ready engine
+
+I looked at the options before writing anything:
+
+- **Evolu** and engines like it are TypeScript only. TAVRYN's apps are native Swift, and Android will be Kotlin.
+- **PowerSync** is built around rows the server can read, and it is one more service to run.
+- **CloudKit** is Apple only.
+
+So the protocol is my own, and that has a real price. The same logic now exists in TypeScript on the server, in Swift on the phone and, later, in Kotlin. Three implementations of a merge rule will drift apart unless something holds them together.
+
+What holds them together is a set of golden vectors: JSON files of inputs and expected outputs, shared by every implementation. "Same time, same counter, a higher node: apply." "A delete and an edit arrive in either order: the record stays deleted." The server and the iOS engine both run the same files, and a change to the rules starts with a change to the vectors.
+
+Before building it I wrote down that this was the riskiest part of the first release and gave it six to nine weeks. Counting only the time I actually spent on it, it reached its current state in about a week. It took longer on the calendar because TAVRYN moves forward alongside my other work, not because the protocol needed more time.
+
+## Where it stands
+
+The specification is written and versioned, with its vectors. The server's sync core, on NestJS and PostgreSQL, passes the server vectors and a test that throws random orders of changes at it and checks that every copy ends the same. The iOS engine, on SQLite through GRDB, passes the device vectors and syncs through the real server in a live test. The app on my iPhone has run on it since early December.
+
+What it hasn't done yet is the real goal of this phase: one task edited on two physical devices, synced through a staging server. That is next.
+
+## What I'd tell another developer
+
+The merge rule is the easy part. Per-field "last writer wins" fits in one line, and for one person's data across their own devices it does most of the job. The work is in the edges: clocks that lie, a delete that races an edit, a phone that comes back after three months. Decide those on paper before the schema, not after the first bug report.
+
+Write the shared test vectors before the second implementation, not after it. Two codebases that only agree because you checked them by hand will stop agreeing the first time you change a rule.
+
+And a ready engine is a fine choice if it fits your platforms. I built my own because native Swift and Kotlin, and a server that never reads the data, ruled the others out. Not because building it was more fun, although it was.

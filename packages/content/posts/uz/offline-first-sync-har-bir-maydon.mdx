@@ -1,0 +1,127 @@
+---
+title: "Offline-first sync: har bir maydon alohida"
+description: "Nega TAVRYN vazifaning har bir maydonini alohida birlashtiradi va tartibni hybrid logical clock bilan belgilaydi, butun vazifaning oxirgi nusxasini emas."
+date: 2026-12-17
+tags: [sync, offline-first, postgresql]
+draft: false
+translationKey: tavryn-field-sync
+---
+
+import rowVsCells from '../../assets/posts/offline-first-sync-har-bir-maydon/row-vs-cells.svg';
+
+Metroda ketyapman, internet yo'q, telefonda bitta vazifaning nomini o'zgartiraman. O'sha kuni ertalabroq ish stolida, boshqa qurilmada, o'sha vazifaning muddatini jumaga surgan edim. Keyin ikkalasi ham internetga chiqadi. Vazifa oxirida qanday ko'rinishi kerak?
+
+To'g'ri javob: "nomi yangi, muddati juma". Ikkala o'zgarish ham haqiqiy edi va ular har xil narsaga tegdi. Ko'p oddiy sync tizimlari boshqa javob beradi: vazifaning qaysi nusxasi oxirgi saqlangan bo'lsa, o'sha yutadi, ikkinchi o'zgarish esa jimgina yo'qoladi. Hech qanday xato chiqmaydi. Foydalanuvchi shunchaki allaqachon tuzatgan muddatini yana eski joyida ko'radi.
+
+TAVRYN uchun bu ikkinchi darajali funksiya emas. Keyin qo'shmoqchi bo'lgan deyarli hamma narsam sync ustida turadi, shuning uchun uni birinchi kundanoq imkon qadar universal va to'g'ri qilishni xohladim. Bu keyinroq yamab qo'yiladigan narsa emas, poydevor.
+
+TAVRYN men qurayotgan vazifalar ilovasi, avval iPhone uchun native. U umuman internetsiz ham ishlashi kerak, shuning uchun bu savol deyarli hamma narsadan oldin keldi. Bu maqola unga qanday javob berganim haqida: har bir record'ning har bir maydoni alohida birlashadigan o'z sync protokolim.
+
+## Nega butun record noto'g'ri birlik
+
+"Last writer wins", ya'ni "oxirgi yozgan yutadi" yaxshi qoida. Muammo u nimaga qo'llanishida. Agar birlik butun vazifa bo'lsa, ikki qurilmada offline qilingan har qanday ikki o'zgarish to'qnashadi, hatto biri nomni, boshqasi sanani o'zgartirgan bo'lsa ham. Ulardan biri yutqazishi shart.
+
+Birlikni kichikroq qilsangiz, bu to'qnashuvlarning ko'pi yo'qoladi. Nom va muddat alohida saqlanib, alohida solishtirilsa, telefondagi nom ham, stoldagi sana ham shunchaki yutadi. Faqat bitta maydonga qilingan ikki o'zgarish g'olibni tanlashi kerak, u yerda esa "keyingisi" odamlar kutgan javob.
+
+Shuning uchun TAVRYN'da record bir bo'lak bo'lib yuradigan qator emas. U cell'lar to'plami.
+
+## Record bu cell'lar to'plami
+
+Har bir record'ning har bir maydoni cell. U uch narsa bilan topiladi: qaysi space'da yashashi (bitta akkaunt ma'lumotlari), record ID va maydon nomi. Cell ichida vaqt belgisi, qiymat va qiymat shifrlanganmi yoki yo'qligini aytadigan belgi bor.
+
+```json
+{
+  "record_id": "01938c4e-9000-7000-8000-000000000001",
+  "cell_key": "title",
+  "hlc": "2026-12-03T09:00:01.000Z-0000-2222222222222222",
+  "enc": "none",
+  "payload": "\"Call Anna at 3\""
+}
+```
+
+Vazifa esa bir xil record ID'ga ega cell'lar: `title`, `due_date`, `priority` va hokazo, yana protokolning o'zi yuritadigan ikki cell. `_type` record turini aytadi, `_deleted` esa u savatdami yoki yo'qligini. Record ID'lar UUIDv7, shuning uchun qurilma offline holatda ham hech kimdan so'ramay yangi record yarata oladi.
+
+Bu shaklning narxi bor: ilova vazifani cell'lardan qayta yig'ishi kerak. Telefonda bitta modul har bir record turi uchun oddiy jadvalni cell'lar bilan bir xil holatda ushlab turadi, shuning uchun ekranlar oddiy qatorlarni o'qiydi va sync haqida o'ylamaydi.
+
+<Figure wide src={rowVsCells} alt="Bitta vazifaga offline qilingan ikki tahrir: telefon 09:14 da nomini o'zgartiradi, stol 09:05 da muddatini jumaga suradi. Bitta qator sifatida telefonning keyingi nusxasi yutadi va juma yo'qoladi. Cell'lar sifatida har bir maydon o'z belgisini saqlaydi va ikkala tahrir ham qoladi." caption="O'sha ikki tahrir: bitta qator sifatida va cell'lar sifatida." />
+
+## Soatga ishonmasdan tartiblash
+
+Bitta cell'ga qilingan ikki o'zgarishdan qaysi keyin ekanini aytish uchun solishtirsa bo'ladigan vaqt belgisi kerak. Telefon soati bunday emas. U siljiydi, odamlar uni qo'lda o'zgartiradi, bitta millisekunddagi ikki o'zgarishga ham tartib kerak.
+
+TAVRYN hybrid logical clock (HLC) ishlatadi. Har bir belgi uch qismdan iborat: millisekundlardagi vaqt, counter va uni yaratgan qurilma ID'si.
+
+```text
+2026-12-03T09:00:00.000Z-0000-1111111111111111
+ time                     counter  node
+```
+
+Har bir qurilma o'zi bergan oxirgi belgini eslab qoladi. Lokal yozishda u shu belgi vaqti va o'z soatining kattasini oladi; vaqt o'zgarmagan bo'lsa, counter'ni oshiradi. Boshqa qurilmadan o'zgarish kelganda, u o'sha o'zgarish belgisidan ham o'tib ketadi. Shunday qilib qurilma o'zi ko'rgan har qanday belgidan oldingi belgini hech qachon bermaydi, hatto o'z soati orqada bo'lsa ham.
+
+Menga yoqadigan bir tafsilot: har bir qism qat'iy uzunlikda va hex kichik harflarda, shuning uchun ikki belgini oddiy string sifatida bayt-baytma solishtirish to'g'ri tartib beradi. Parsing kerak emas. Bitta tuzoq PostgreSQL: uning standart collation'i bayt-baytma solishtirmaydi. Ustun `COLLATE "C"` bo'lishi shart, aks holda baza va telefon qaysi o'zgarish keyin ekanida kelisha olmaydi.
+
+Ikkinchi tuzoq oldinda ketayotgan soat. Telefon o'zini kelasi haftada deb o'ylasa, uning belgilari bir hafta davomida har qanday halol o'zgarishni yengadi. Shuning uchun server o'z soatidan bir soatdan ko'proq oldinda belgilangan o'zgarishni qabul qilmaydi. Telefon esa qurilmadan hali chiqmagan o'sha cell'larni oxirgi ishonchli belgidan boshlab qayta belgilaydi va yana yuboradi. Soati hali ham noto'g'ri bo'lsa, odamdan sana va vaqtni tekshirishni so'raydi.
+
+## Birlashtirish uchun bitta qoida
+
+Cell va belgilar tayyor bo'lgach, birlashtirish qoidasi bir qatorga sig'adi: **o'zgarish saqlangan cell'ni faqat uning belgisi keyinroq bo'lsa almashtiradi.** Teng yoki oldingi belgi e'tiborga olinmaydi, qiymatning o'zi esa hech qachon solishtirilmaydi.
+
+Server ham, har bir qurilma ham bir xil qoidani qo'llaydi. Serverda push space'ni qulflaydi, o'zi olib kelgan cell'lar uchun saqlangan belgilarni o'qiydi va faqat keyinroq bo'lgan o'zgarishlarni qoldiradi. Soddalashtirilgan holda qaror shunday ko'rinadi:
+
+```ts
+for (const change of request.changes) {
+  const current = stored.get(cellId(change));
+  if (stampTime(change.hlc) > now + ONE_HOUR) reject(change, 'hlc_ahead');
+  else if (purged.has(change.record_id)) reject(change, 'purged');
+  else if (current !== undefined && !isLater(change.hlc, current)) ignore(change);
+  else accept(change); // saqlanadi, keyingi server_seq beriladi
+}
+```
+
+Qoida faqat belgilarga qaragani uchun o'zgarishlar qanday tartibda va necha marta kelishi muhim emas. Uzilgan ulanishdan keyingi qayta urinish zararsiz: ikkinchi nusxaning belgisi bir xil va u e'tiborga olinmaydi. Bir xil o'zgarishlarni ko'rgan har bir nusxa oxirida bir xil cell'lar bilan qoladi. Butun g'oya shu xususiyatda, va keyinchalik sezmasdan buzish eng oson narsa ham shu, shuning uchun uning o'z testlari bor (pastroqda yana).
+
+Qurilmalar o'tkazib yuborganlarini server tartib raqami bo'yicha, sahifama-sahifa tortib oladi. WebSocket ochiq ilovaga yangi narsa kelganini aytadi, shuning uchun u keyingi taymerni kutmasdan darhol tortib oladi.
+
+## O'chirish ham oddiy cell
+
+O'chirish ko'pincha sync dizaynlari chigallashadigan joy, bu yerda ham cell modeli yordam beradi. Vazifani o'chirish `_deleted: true` yozadi. Qayta tiklash `_deleted: false` yozadi. Bu oddiy belgili oddiy cell, shuning uchun bir qurilmada o'chirish va boshqasida tiklash qaysi keyin bo'lsa, o'sha bilan tugaydi.
+
+Ataylab qo'ygan bitta qoidam: **tahrir o'chirilgan vazifani hech qachon qaytarmaydi.** Mac'da o'chirilgan vazifaning nomini telefon o'zgartirsa, yangi nom saqlanadi, lekin vazifa Recently deleted'da qoladi. Tiklasam, yangi nom bilan chiqadi. Tasodifiy tahrir tashlab yuborgan narsangizni qaytaradigan boshqa variant yomonroq tuyuldi.
+
+O'chirilgandan 30 kun o'tib qurilma serverdan record'ni butunlay o'chirishni (purge) so'raydi. U o'zi ko'rgan `_deleted` cell belgisini yuboradi, server esa o'sha belgi hali amalda bo'lsagina o'chiradi. Shu orada boshqa qurilma vazifani tiklagan bo'lsa, javob `changed` bo'ladi va qurilma vazifani o'chirish o'rniga yana ko'rsatadi.
+
+Server purge'larni 90 kun eslab qoladi. Undan uzoqroq offline bo'lgan qurilma bittasini o'tkazib yuborgan bo'lishi mumkin, shuning uchun u borini yuboradi va keyin hammasini qaytadan yuklab oladi. 90 kungacha esa shunchaki yetib oladi.
+
+## Server qiymatni hech qachon o'qimaydi
+
+Server har bir qiymatni bayt sifatida saqlaydi va o'sha baytlarni o'zgarishsiz qaytaradi. Ularni hech qachon parse qilmaydi. U faqat record ID, maydon nomi va belgini solishtiradi, purge tekshiruvi ham faqat belgini solishtiradi.
+
+Bu ataylab qilingan. End-to-end shifrlash protokolning keyingi versiyalaridan biri uchun aniq reja, "balki" emas. `enc` maydoni aynan shu uchun allaqachon bor, shifrlangan qiymat esa o'sha serverdan tegilmasdan o'tadi, chunki server uni boshidan o'qishi shart emas edi.
+
+## Nega tayyor engine olmadim
+
+Biror narsa yozishdan oldin variantlarni ko'rib chiqdim:
+
+- **Evolu** va shunga o'xshash engine'lar faqat TypeScript uchun. TAVRYN ilovalari native Swift, Android esa Kotlin bo'ladi.
+- **PowerSync** server o'qiy oladigan qatorlar atrofida qurilgan va yana bitta servis yuritishni talab qiladi.
+- **CloudKit** faqat Apple uchun.
+
+Shuning uchun protokol o'zimniki, va buning haqiqiy narxi bor. Bir xil mantiq endi serverda TypeScript'da, telefonda Swift'da va keyinchalik Kotlin'da yashaydi. Birlashtirish qoidasining uchta implementatsiyasi, ularni nimadir ushlab turmasa, bir-biridan uzoqlashib ketadi.
+
+Ularni golden vector'lar ushlab turadi: kirish va kutilgan natijalardan iborat JSON fayllar, ular har bir implementatsiya uchun umumiy. "Vaqt bir xil, counter bir xil, node kattaroq: qo'lla." "O'chirish va tahrir istalgan tartibda keladi: record o'chirilganicha qoladi." Server ham, iOS engine ham bir xil fayllarni ishlatadi, qoidalardagi har bir o'zgarish esa vector'lardan boshlanadi.
+
+Qurishdan oldin bu birinchi relizning eng xavfli qismi ekanini yozib qo'ydim va unga olti-to'qqiz hafta berdim. Faqat haqiqatan sarflagan vaqtimni hisoblasam, u hozirgi holatiga taxminan bir haftada keldi. Kalendarda uzoqroq cho'zildi, chunki TAVRYN boshqa ishlarim bilan yonma-yon oldinga siljiydi, protokolning o'zi ko'proq vaqt talab qilgani uchun emas.
+
+## Hozir qayerda
+
+Spetsifikatsiya yozilgan, versiyalangan va vector'lari bor. Serverning NestJS va PostgreSQL'dagi sync yadrosi server vector'laridan va o'zgarishlarni tasodifiy tartibda yuborib, har bir nusxa bir xil tugashini tekshiradigan testdan o'tadi. GRDB orqali SQLite'dagi iOS engine qurilma vector'laridan o'tadi va live testda haqiqiy server orqali sync qiladi. iPhone'imdagi ilova dekabr boshidan beri shu ustida ishlayapti.
+
+Hali qilinmagani bu bosqichning asl maqsadi: bitta vazifani ikki haqiqiy qurilmada tahrirlash va staging server orqali sync qilish. Keyingi qadam shu.
+
+## Boshqa dasturchiga nima degan bo'lardim
+
+Birlashtirish qoidasi eng oson qismi. Har bir maydon uchun "oxirgi yozgan yutadi" bir qatorga sig'adi va bitta odamning o'z qurilmalari orasidagi ma'lumotlari uchun ishning katta qismini bajaradi. Asl ish chekkalarda: yolg'on gapiradigan soat, tahrir bilan poyga qiladigan o'chirish, uch oydan keyin qaytgan telefon. Ularni birinchi bug report'dan keyin emas, schema'dan oldin qog'ozda hal qiling.
+
+Umumiy test vector'larni ikkinchi implementatsiyadan oldin yozing, keyin emas. Faqat qo'lda tekshirgani uchun kelishib turgan ikki kod bazasi birinchi qoida o'zgarganda kelishmay qoladi.
+
+Platformalaringizga mos kelsa, tayyor engine ham yaxshi tanlov. Men o'zimnikini native Swift va Kotlin hamda ma'lumotni hech qachon o'qimaydigan server boshqalarini chiqarib tashlagani uchun qurdim. Qurish qiziqroq bo'lgani uchun emas, garchi qiziq bo'lgan bo'lsa ham.

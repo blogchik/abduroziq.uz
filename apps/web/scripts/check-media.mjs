@@ -12,7 +12,9 @@
  * `sharp(input).rotate().toFile(output)` (sharp drops metadata unless asked to keep it;
  * `rotate()` bakes the EXIF orientation into the pixels first). Fix an SVG by exporting it
  * without editor data (or deleting the `<metadata>` block and the `sodipodi:` / `inkscape:`
- * attributes by hand).
+ * attributes by hand). A `<metadata>` block that holds only a C2PA Content Credentials
+ * manifest (`<c2pa:manifest>`) is allowed: it records where the file came from, not a place or
+ * a device, and it is kept on purpose.
  *
  * Videos (.mp4 .m4v .mov .webm): in an MP4 or MOV the position (a 3GPP `loci` box, a (c)xyz
  * tag, an Apple `com.apple.quicktime.*` key), the device (the make and model tags) and any
@@ -35,6 +37,8 @@ const SVG = /\.svg$/i;
 const MP4 = /\.(mp4|m4v|mov)$/i;
 const WEBM = /\.webm$/i;
 /** Editor metadata and paths from the author's machine. */
+/** A metadata block that holds only a C2PA Content Credentials manifest. */
+const C2PA_BLOCK = /<metadata>\s*<c2pa:manifest>[A-Za-z0-9+/=\s]*<\/c2pa:manifest>\s*<\/metadata>/g;
 const SVG_LEAKS = [
   [/<metadata[\s/>]/i, 'metadata block'],
   [/\b(sodipodi|inkscape):/i, 'editor attributes'],
@@ -224,7 +228,7 @@ for (const file of files) {
   const kind = kindOf(file);
   let found;
   if (kind === 'svg') {
-    const text = readFileSync(full, 'utf8');
+    const text = readFileSync(full, 'utf8').replace(C2PA_BLOCK, '');
     found = SVG_LEAKS.filter(([pattern]) => pattern.test(text)).map(([, name]) => name);
   } else if (kind === 'raster') {
     const meta = await sharp(full).metadata();
