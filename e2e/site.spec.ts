@@ -61,7 +61,7 @@ test('the content panel is in the build', async ({ request }) => {
   expect((await request.get('/admin/config.yml')).status()).toBe(200);
 });
 
-// About: two paragraphs, and one link to the post about building the site, present exactly
+// About: three paragraphs, and one link to the post about building the site, present exactly
 // when that post's page is in the build (drafts are not built). The post is found the way the
 // site finds it: its `translationKey` is `profile.aboutPost`; its version in the page's
 // language wins, otherwise the other language's.
@@ -87,7 +87,7 @@ function postUrlsByKey(key: string): Record<'en' | 'uz', string[]> {
 }
 
 for (const url of ['/', '/uz/']) {
-  test(`about on ${url}: two paragraphs, the post link only when the post is built`, async ({
+  test(`about on ${url}: three paragraphs, the post link only when the post is built`, async ({
     page,
   }) => {
     expect(aboutKey, 'profile.aboutPost not found in packages/content/src/site.ts').toBeTruthy();
@@ -102,7 +102,7 @@ for (const url of ['/', '/uz/']) {
     await settled(page);
 
     // The count only: the wording is copy, and editing copy must not break a test.
-    await expect(page.locator('#about .about__text')).toHaveCount(2);
+    await expect(page.locator('#about .about__text')).toHaveCount(3);
 
     const link = page.locator('#about .about__more a');
     if (!expected) {

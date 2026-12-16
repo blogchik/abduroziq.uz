@@ -325,8 +325,9 @@ named by a sentence.
 ### 4.3 `01 — About`
 
 - Label in the left three columns; content in columns 4–11.
-- Two paragraphs in `lead`: key phrases in ink, connecting words in `ink-soft`. The first
-  says who he is and what he builds; the second, how he works with AI agents.
+- Three paragraphs in `lead`: key phrases in ink, connecting words in `ink-soft`. The first
+  says who he is and what he builds; the second, how he works with AI agents; the third,
+  what he writes about here and for whom.
 - Under them one quiet action: a mono arrow link, `HOW THIS SITE WAS BUILT →`, to the post
   about building the site. It is there only once that post is published (in the other
   language when there is no version in the reader's); the text reads complete without it,
