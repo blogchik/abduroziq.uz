@@ -15,7 +15,7 @@ import {
  * returns strings already picked for one locale.
  */
 
-export type ProjectStatus = 'live' | 'design' | 'planned';
+export type ProjectStatus = 'live' | 'building' | 'design' | 'planned';
 
 export interface ProjectCover {
   src: ImageMetadata;

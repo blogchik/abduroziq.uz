@@ -22,7 +22,7 @@ projects/<slug>/
 name: Payzone
 order: 1 # position in every list, ascending; unique
 year: '2026' # the current build year, not a launch date (quoted)
-status: live # live | design | planned
+status: live # live | building | design | planned
 url: https://payzone.uz # optional: the live address
 repo: https://github.com/... # optional: the public repository
 role:
@@ -82,7 +82,7 @@ in the project's background colour (`colors[0]`). A project without a `cover` ge
 drawn from `colors` and `glyph` instead. SVGs are served as they are, so an animated one
 keeps playing, and the site's motion switch cannot reach inside it: if it loops, include
 `<style>@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>` right
-after its opening `<svg>` tag (the two subagent-monitor pictures do).
+after its opening `<svg>` tag.
 
 Keep videos short and small (they are committed and served as files): H.264 `.mp4`, no
 sound track unless it matters, and a poster. They are never played automatically.

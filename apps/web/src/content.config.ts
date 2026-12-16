@@ -89,7 +89,7 @@ const projects = defineCollection({
         name: text,
         order: z.number().int(),
         year: z.string().regex(/^\d{4}$/, { error: 'year is a four-digit string, e.g. "2026"' }),
-        status: z.enum(['live', 'design', 'planned']),
+        status: z.enum(['live', 'building', 'design', 'planned']),
         url: z.url().optional(),
         repo: z.url().optional(),
         role: localized(text),

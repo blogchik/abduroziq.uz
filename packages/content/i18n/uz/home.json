@@ -25,6 +25,7 @@
     },
     "status": {
       "live": "Ishlamoqda",
+      "building": "Ishlab chiqilmoqda",
       "design": "Dizayn bosqichida",
       "planned": "Rejada"
     }

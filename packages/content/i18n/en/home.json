@@ -25,6 +25,7 @@
     },
     "status": {
       "live": "Live",
+      "building": "In development",
       "design": "In design",
       "planned": "Planned"
     }

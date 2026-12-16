@@ -338,6 +338,7 @@ collections:
         widget: select
         options:
           - { label: Live, value: live }
+          - { label: In development, value: building }
           - { label: Design, value: design }
           - { label: Planned, value: planned }
       - name: url

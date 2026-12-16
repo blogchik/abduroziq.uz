@@ -226,7 +226,7 @@ Fields, validated in `content.config.ts` (collection `projects`, glob `*/project
 name: Payzone
 order: 1                       # ascending position in every list, unique
 year: '2026'                   # the current build year, not a launch date
-status: live                   # live | design | planned
+status: live                   # live | building | design | planned
 url: https://payzone.uz        # optional, live address
 repo: https://github.com/...   # optional, public repository
 role: { en, uz }
@@ -251,7 +251,7 @@ path that matches no file fails the build. How to add one: `packages/content/pro
 ### Projects contract (`apps/web/src/lib/projects.ts`)
 
 ```ts
-export type ProjectStatus = 'live' | 'design' | 'planned';
+export type ProjectStatus = 'live' | 'building' | 'design' | 'planned';
 export interface ProjectCover { src: ImageMetadata; alt: string }
 export interface ProjectSummary {
   slug: string; name: string; year: string; status: ProjectStatus;

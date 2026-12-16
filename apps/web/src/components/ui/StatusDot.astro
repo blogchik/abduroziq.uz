@@ -1,12 +1,12 @@
 ---
 /**
- * Project status: `● LIVE` (accent dot), `◐ IN DESIGN` (half-filled), `○ PLANNED` (outline),
- * drawn in CSS, followed by a mono label. A live dot can pulse: always (`pulse="always"`) or
+ * Project status: `● LIVE` (accent dot), `◐ IN DEVELOPMENT` (half-filled in the accent),
+ * `◐ IN DESIGN` (half-filled), `○ PLANNED` (outline), drawn in CSS, followed by a mono label. A live dot can pulse: always (`pulse="always"`) or
  * while its row is hovered or focused (`pulse="hover"`, the default for live; the row is the
  * nearest `a` or `[data-pulse-scope]`).
  */
 interface Props {
-  status: 'live' | 'design' | 'planned';
+  status: 'live' | 'building' | 'design' | 'planned';
   /** Visible text, for example t(locale, 'home.building.status.live'). */
   label: string;
   /** Keep the label for assistive tech only. */
@@ -49,14 +49,24 @@ const { status, label, hideLabel = false, pulse = 'hover', class: className } = 
     background-color: var(--accent);
   }
 
-  /* Half filled: the same glyph as the theme toggle. */
-  [data-status='design'] .status__dot::before {
+  /* Half filled: the same glyph as the theme toggle. In development it fills in the accent,
+     on its way to the full accent dot of live. */
+  [data-status='building'] .status__dot {
+    border-color: var(--accent);
+  }
+
+  [data-status='design'] .status__dot::before,
+  [data-status='building'] .status__dot::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     background-color: var(--ink);
     clip-path: inset(0 50% 0 0);
+  }
+
+  [data-status='building'] .status__dot::before {
+    background-color: var(--accent);
   }
 
   [data-status='planned'] .status__dot {
@@ -91,7 +101,8 @@ const { status, label, hideLabel = false, pulse = 'hover', class: className } = 
       forced-color-adjust: none;
     }
 
-    .status__dot {
+    .status__dot,
+    [data-status='building'] .status__dot {
       border-color: CanvasText;
     }
 
@@ -100,7 +111,8 @@ const { status, label, hideLabel = false, pulse = 'hover', class: className } = 
       background-color: CanvasText;
     }
 
-    [data-status='design'] .status__dot::before {
+    [data-status='design'] .status__dot::before,
+    [data-status='building'] .status__dot::before {
       background-color: CanvasText;
     }
 
