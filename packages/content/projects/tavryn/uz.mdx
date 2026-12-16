@@ -1,9 +1,19 @@
 ## Bu nima
 
-Vazifalar, loyihalar va jadvalni bitta sokin joyda saqlaydigan rejalashtirgich. Avval iOS uchun chiqadi.
+Ish va shaxsiy hayot uchun sokin rejalashtirgich. Avval iOS'da chiqadi, birinchi reliz esa bitta ishni yaxshi qiladi: vazifalar. Loyihalar, jadval va qaydlar allaqachon chizilgan, ular undan keyin keladi.
+
+## Qanday qurilmoqda
+
+- Ilova SwiftUI'da yozilgan. Har bir o'zgarish avval telefonda saqlanadi, shuning uchun internetsiz ham ishlaydi.
+- Sinxronlash o'zimizning protokolda: vazifaning har bir maydoni alohida birlashadi, shuning uchun ikki qurilmadagi o'zgarishlar bir-birini o'chirib yubormaydi.
+- Server NestJS, Fastify va PostgreSQL'da. Apple yoki Google orqali kiriladi, o'chirilgan hisobni esa yetti kun ichida qaytarish mumkin.
+- Ranglar, shrift va oraliqlar bitta dizayn tizimida turadi va to'g'ridan-to'g'ri Swift kodiga aylanadi. Uning ochiq sayti: [design.tavryn.uz](https://design.tavryn.uz).
+- Sakkiz xil kayfiyatli kichik yordamchi Tavi'ning allaqachon o'z bo'limi bor. U bilan gaplashish keyinroq qo'shiladi.
+
+Uni hozir hamma narsani qanday qursam, shunday quryapman: men loyihalayman va hal qilaman, kodda AI agentlar yordam beradi, har bir qaror esa qabul qilinishidan oldin yozib qo'yiladi.
 
 ## Hozirgi holat
 
-TAVRYN dizayn bosqichida. Interfeys Figma'da chizilmoqda, ilovani qurish uchun esa yo'l-yo'lakay Swift va SwiftUI'ni o'rganyapman. Backend NestJS'da rejalashtirilgan.
+TAVRYN ishlab chiqilmoqda. Ilova iPhone'imda ishlaydi: kunlik vazifalar bilan bosh ekran, qidiruv, sozlamalar, profil va kirish. Hozir staging server sozlanmoqda. Keyingi qadam: ikki telefonda kiradigan va birida yaratilgan vazifani ikkinchisida ko'rsatadigan test build.
 
-Hozircha ko'rsatadigan narsa yo'q. Dizayn tayyor bo'lgach, rasmlar shu yerda paydo bo'ladi.
+Quyidagi rasmlar dizayndan olingan, shuning uchun ba'zilarida birinchi relizdan keyin keladigan ekranlar bor.

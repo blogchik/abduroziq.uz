@@ -1,9 +1,19 @@
 ## What it is
 
-A planner that keeps tasks, projects and the schedule in one calm place. It starts on iOS.
+A calm planner for work and personal life. It starts on iOS, and the first release does one thing well: tasks. Projects, the schedule and notes are already designed and come after it.
+
+## How it is built
+
+- The app is written in SwiftUI. Every change is saved on the phone first, so it works without a connection.
+- Sync is a protocol of its own: each field of a task merges on its own, so edits from two devices don't overwrite each other.
+- The server is NestJS on Fastify with PostgreSQL. Sign-in is with Apple or Google, and a deleted account can be restored for seven days.
+- Colours, type and spacing live in one design system and are generated straight into Swift. Its public site is [design.tavryn.uz](https://design.tavryn.uz).
+- Tavi, a small assistant with eight moods, already has its own tab. Talking to it comes later.
+
+I build it the way I build everything now: I design and decide, AI agents help with the code, and every decision is written down before it is made.
 
 ## Where it stands
 
-TAVRYN is in design. The interface is being drawn in Figma, and I am learning Swift and SwiftUI along the way to build the app. The backend is planned on NestJS.
+TAVRYN is in development. The app runs on my iPhone: the home screen with the day's tasks, search, settings, profile and sign-in. A staging server is being set up now. The next step is a test build that signs in on two phones and shows a task made on one of them on the other.
 
-There is nothing to show yet. Pictures will appear here when the design is ready to be seen.
+The pictures below come from the design, so some show screens that arrive after the first release.

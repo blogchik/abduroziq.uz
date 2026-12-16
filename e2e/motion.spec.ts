@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { frames, scrollToBottom, settled, unrevealed } from './helpers';
 
-// Pages with reveals: both home pages, the lists, a project with a gallery and one without,
-// and a not-found page (its giant name).
+// Pages with reveals: both home pages, the lists, the three projects (one in Uzbek) and a
+// not-found page (its giant name).
 const REVEAL_PAGES = [
   '/',
   '/uz/',
   '/projects/',
   '/projects/payzone/',
-  '/uz/projects/subagent-monitor/',
+  '/uz/projects/karimov-academy/',
   '/projects/tavryn/',
   '/blog/',
   '/nope/',

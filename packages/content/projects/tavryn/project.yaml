@@ -1,20 +1,48 @@
 name: TAVRYN
 order: 3
 year: '2026'
-status: design
+status: building
 role:
-  en: Design and iOS
-  uz: Dizayn va iOS
+  en: Design and engineering
+  uz: Dizayn va muhandislik
 summary:
-  en: A calm, premium planner for tasks, projects and your schedule. iOS first.
-  uz: Vazifa, loyiha va jadval uchun sokin, premium rejalashtirgich. Avval iOS.
+  en: A calm planner for iOS, built in SwiftUI. The first release is about tasks.
+  uz: iOS uchun sokin rejalashtirgich, SwiftUI'da qurilmoqda. Birinchi reliz vazifalar haqida.
 description:
-  en: 'TAVRYN is a calm, premium planner for tasks, projects and your schedule, designed for iOS first. Where the project stands and what it is built with.'
-  uz: 'TAVRYN: vazifa, loyiha va jadval uchun sokin, premium rejalashtirgich, avval iOS uchun. Loyiha qaysi bosqichda va nima bilan quriladi.'
+  en: 'TAVRYN is a calm planner for iOS that I design and build: what it is, how it is built and where it stands today.'
+  uz: 'TAVRYN: men loyihalab qurayotgan iOS uchun sokin rejalashtirgich. Bu nima, qanday qurilmoqda va hozir qaysi bosqichda.'
 stack:
   - Figma
   - Swift
   - SwiftUI
   - NestJS
+  - Fastify
+  - PostgreSQL
 colors: ['#ECE8E7', '#DC6008']
 glyph: Tv
+cover: ./media/cover.webp
+coverAlt:
+  en: 'The TAVRYN logo and the line "Own your time. Shape your life." above two phones with the Home and Schedule screens.'
+  uz: 'TAVRYN logotipi va "Own your time. Shape your life." yozuvi, ostida Home va Schedule ekranlari ochilgan ikki telefon.'
+gallery:
+  - image: ./media/home-and-schedule.webp
+    alt:
+      en: 'Two TAVRYN screens on phones: Home with the day at a glance, projects and tasks, and Schedule with a week strip and events, next to five product principles.'
+      uz: "Telefonlarda TAVRYN'ning ikki ekrani: kun, loyihalar va vazifalar ko'rinadigan Home hamda hafta qatori va tadbirlar bilan Schedule, yonida beshta mahsulot tamoyili."
+    caption:
+      en: Home and Schedule in the design. Schedule comes after the first release.
+      uz: Dizayndagi Home va Schedule. Jadval birinchi relizdan keyin keladi.
+  - image: ./media/widgets.webp
+    alt:
+      en: 'Three home screen widgets for the next event, the day and the week, next to a lock screen with three short notifications.'
+      uz: "Keyingi tadbir, kun va hafta uchun uchta vidjet, yonida uchta qisqa bildirishnoma ko'rinib turgan qulflangan ekran."
+    caption:
+      en: Widgets and notifications, designed but not built yet.
+      uz: 'Vidjetlar va bildirishnomalar: chizilgan, hali qurilmagan.'
+  - image: ./media/components.webp
+    alt:
+      en: 'TAVRYN components on one board: task and event cards, the search field, the week strip, buttons, chips and progress.'
+      uz: "TAVRYN komponentlari bitta taxtada: vazifa va tadbir kartalari, qidiruv maydoni, hafta qatori, tugmalar, chiplar va progress."
+    caption:
+      en: Every screen is built from these parts.
+      uz: "Har bir ekran shu qismlardan yig'iladi."

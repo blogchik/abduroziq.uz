@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { frames, settled } from './helpers';
 
-test('a vertical wheel over a code block scrolls the page', async ({ page }, info) => {
+// No published page has a code block since the subagent-monitor project left the site (its
+// install command was the only one; the posts with code blocks are drafts). Point the goto at
+// a published page with a code block and turn `fixme` back into `test` to run this again.
+test.fixme('a vertical wheel over a code block scrolls the page', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the wheel is a desktop input');
-  await page.goto('/projects/subagent-monitor/');
+  await page.goto('/projects/payzone/');
   await settled(page);
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'full');
 
