@@ -90,8 +90,8 @@ function metrica(id: string): Send {
     clickmap: true,
     trackLinks: true,
     accurateTrackBounce: true,
-    // Session Replay (Webvisor) records what a visitor does on the page: off on purpose.
-    webvisor: false,
+    // Session Replay: mouse movement, clicks and scrolling. The privacy page says so.
+    webvisor: true,
   });
   loadScript(`https://mc.yandex.ru/metrika/tag.js?id=${id}`);
   return ({ url, title, referrer }) => ym(counter, 'hit', url, { title, referer: referrer });

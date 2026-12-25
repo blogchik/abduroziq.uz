@@ -247,9 +247,15 @@ values: every visitor's browser receives them.
   itself. In Google Analytics Admin -> Data streams -> `abduroziq.uz` -> Enhanced measurement ->
   Page views, "Page changes based on browser history events" is unticked. Leave it so, or the
   other views are counted twice.
-- **Off on purpose:** Metrica's Session Replay (`webvisor`), and in its Settings -> Data use and
-  security the market reports and the advanced tracking (contact data for advertising); Google's
-  advertising cookies (consent mode, `ad_*` denied).
+- **Session Replay** (`webvisor` in `lib/analytics/visits.ts`, and Settings -> Tag in Metrica)
+  records mouse movement, clicks and scrolling, and the privacy page says so. It needs both
+  switches. Do not paste Metrica's own snippet next to it: that would count every page twice and
+  skip the country check. Metrica turns it off when nobody has watched a recording for six months.
+  The site has no input fields; if it ever gets one, first look at "record all fields" in the same
+  settings.
+- **Off on purpose:** in Metrica's Settings -> Data use and security the market reports and the
+  advanced tracking (contact data for advertising); Google's advertising cookies (consent mode,
+  `ad_*` denied).
 - **Metrica and advertising.** Its script still matches the visitor's browser with ad networks
   (`yandex.ru/an/mapuid`), and the privacy page says so. "Enable restricted mode" in the same
   settings limits Metrica to first-party cookies, at the price of search phrases, demographics and

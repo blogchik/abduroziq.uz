@@ -143,7 +143,7 @@ test.describe('on the live address', () => {
       expect((await counted(page)).metrica[0]).toEqual([
         Number(metricaId),
         'init',
-        expect.objectContaining({ defer: true, webvisor: false }),
+        expect.objectContaining({ defer: true, webvisor: true }),
       ]);
     }
     expect(requests, 'the scripts are requested once').toEqual(expected);
