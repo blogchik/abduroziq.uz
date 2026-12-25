@@ -1,0 +1,19 @@
+---
+// Google Analytics 4 and Yandex Metrica (docs/DEPLOY.md, "Analytics"). Rendered by
+// `Analytics.astro` when at least one of the ids is set; the work is in `lib/analytics/visits.ts`.
+---
+
+<script>
+  import {
+    PUBLIC_GOOGLE_ANALYTICS_ID,
+    PUBLIC_SITE_URL,
+    PUBLIC_YANDEX_METRICA_ID,
+  } from 'astro:env/client';
+  import { countVisits } from '@/lib/analytics/visits';
+
+  void countVisits({
+    origin: new URL(PUBLIC_SITE_URL).origin,
+    googleId: PUBLIC_GOOGLE_ANALYTICS_ID,
+    metricaId: PUBLIC_YANDEX_METRICA_ID,
+  });
+</script>

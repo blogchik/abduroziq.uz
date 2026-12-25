@@ -1,11 +1,29 @@
 ---
-// Cloudflare Web Analytics (cookie-free). Rendered only in production builds and only when
-// PUBLIC_ANALYTICS_TOKEN is set; development, previews and builds without a token stay silent.
-import { PUBLIC_ANALYTICS_TOKEN } from 'astro:env/client';
+// The site's analytics (docs/DEPLOY.md, "Analytics"), in production builds only and each only
+// when its value in `.env.production` is set:
+// - Google Analytics 4 and Yandex Metrica, through `VisitCounters.astro`;
+// - the Cloudflare Web Analytics beacon (cookie-free). Its token stays empty: Cloudflare injects
+//   the beacon at the edge.
+import {
+  PUBLIC_ANALYTICS_TOKEN,
+  PUBLIC_GOOGLE_ANALYTICS_ID,
+  PUBLIC_YANDEX_METRICA_ID,
+} from 'astro:env/client';
+import VisitCounters from './VisitCounters.astro';
 
 const token = PUBLIC_ANALYTICS_TOKEN.trim();
 const enabled = import.meta.env.PROD && token !== '';
 const beacon = JSON.stringify({ token });
+
+// A mistyped id would count nothing and say nothing: fail the build instead.
+if (!/^(G-[A-Z0-9]+)?$/.test(PUBLIC_GOOGLE_ANALYTICS_ID)) {
+  throw new Error('PUBLIC_GOOGLE_ANALYTICS_ID must look like "G-XXXXXXXXXX" or be empty.');
+}
+if (!/^\d*$/.test(PUBLIC_YANDEX_METRICA_ID)) {
+  throw new Error('PUBLIC_YANDEX_METRICA_ID must be a number or be empty.');
+}
+const counters =
+  import.meta.env.PROD && (PUBLIC_GOOGLE_ANALYTICS_ID !== '' || PUBLIC_YANDEX_METRICA_ID !== '');
 ---
 
 {enabled && (
@@ -16,3 +34,4 @@ const beacon = JSON.stringify({ token });
     data-cf-beacon={beacon}
   />
 )}
+{counters && <VisitCounters />}

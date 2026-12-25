@@ -27,6 +27,7 @@ page strings in `packages/content/i18n/<locale>/seo.json`.
 | Post | article | BlogPosting, BreadcrumbList | `/og/<locale>/post/<slug>.png` |
 | Projects list `/projects/`, `/uz/projects/` | website | CollectionPage (with an ItemList of the projects), BreadcrumbList | `/og/<locale>/projects.png` |
 | Project `/projects/<slug>/` | website | CreativeWork, BreadcrumbList | `/og/<locale>/project/<slug>.png` |
+| Privacy `/privacy/`, `/uz/privacy/` | website | BreadcrumbList | home image |
 | 404 | website | none | home image, `noindex` |
 
 Entities have stable `@id`s (`/#person`, `/#website`, `<url>#article`, `<url>#blog`,
@@ -115,7 +116,8 @@ metadata (`pnpm check` fails otherwise).
    `https://abduroziq.uz/sitemap-index.xml`. Set the regional link to Uzbekistan.
 4. **Bing Webmaster Tools**: add the site (or import from Search Console), meta tag code in
    `PUBLIC_BING_SITE_VERIFICATION`, submit the sitemap.
-5. **Analytics**: done through Cloudflare's automatic setup (DEPLOY.md, "Analytics"); leave `PUBLIC_ANALYTICS_TOKEN` empty.
+5. **Analytics**: Cloudflare's automatic setup (leave `PUBLIC_ANALYTICS_TOKEN` empty), Google
+   Analytics and Yandex Metrica (DEPLOY.md, "Analytics").
 6. Test one post in the Rich Results Test and a share preview (Telegram, LinkedIn). In Search
    Console use URL Inspection > Request indexing for the home page and each new post.
 7. **IndexNow (optional)**: Bing and Yandex accept instant URL pings. Generate a key, host

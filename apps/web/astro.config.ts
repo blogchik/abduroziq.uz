@@ -157,6 +157,18 @@ export default defineConfig({
         access: 'public',
         default: '',
       }),
+      // Visit counters: Google Analytics measurement ID (G-...) and Yandex Metrica tag number.
+      // Empty means that counter is off (docs/DEPLOY.md, "Analytics").
+      PUBLIC_GOOGLE_ANALYTICS_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        default: '',
+      }),
+      PUBLIC_YANDEX_METRICA_ID: envField.string({
+        context: 'client',
+        access: 'public',
+        default: '',
+      }),
       // Search engine ownership codes, output as meta tags when set (docs/SEO.md).
       PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
         context: 'client',

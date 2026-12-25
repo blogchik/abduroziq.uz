@@ -84,6 +84,7 @@ secret: `apps/web/.env.development` and `apps/web/.env.production`.
 | `PUBLIC_SITE_URL` | `http://localhost:4321` | `https://abduroziq.uz` | canonical origin |
 | `PUBLIC_ALLOW_INDEXING` | `false` | `true` | `false` adds `noindex` and a disallow-all robots.txt |
 | `PUBLIC_ANALYTICS_TOKEN` | empty | empty | Cloudflare Web Analytics token; empty means no script. Keep it empty: Cloudflare's automatic setup injects the beacon (DEPLOY.md, "Analytics") |
+| `PUBLIC_GOOGLE_ANALYTICS_ID`, `PUBLIC_YANDEX_METRICA_ID` | empty | set | visit counters; an empty value turns that one off (DEPLOY.md, "Analytics") |
 | `PUBLIC_GOOGLE_SITE_VERIFICATION`, `PUBLIC_YANDEX_VERIFICATION`, `PUBLIC_BING_SITE_VERIFICATION` | empty | empty until provided | search engine ownership codes; a non-empty value is output as a meta tag |
 
 The variables are declared in the `astro:env` schema in `astro.config.ts` (read them with
@@ -117,6 +118,7 @@ Deploy credentials exist only as GitHub Actions secrets (`CLOUDFLARE_API_TOKEN`,
 | `/blog/<slug>/` | `/uz/blog/<slug>/` | post (only in the language it is written in) |
 | `/projects/` | `/uz/projects/` | projects list |
 | `/projects/<slug>/` | `/uz/projects/<slug>/` | project page (every project, in every language) |
+| `/privacy/` | `/uz/privacy/` | what the site counts, and how to opt out |
 | `/rss.xml` | `/uz/rss.xml` | feed |
 | `/og/...png` | | generated Open Graph images |
 | `/robots.txt`, `/sitemap-index.xml`, `/404` | | |
@@ -153,7 +155,7 @@ Extra helpers in the same module: `locales`, `localeParam(locale)` (route parame
 `namespace.dot.path`, for example `t(locale, 'common.nav.writing')`. A missing key throws
 in development and falls back to English in production.
 
-Namespaces: `common` (header, footer, accessibility labels), `home`, `blog`, `projects`, `seo`.
+Namespaces: `common` (header, footer, accessibility labels), `home`, `blog`, `projects`, `privacy`, `seo`.
 
 ## 5. Content
 
@@ -386,9 +388,10 @@ Outputs: title (site suffix from `seo.site.titleTemplate`, none on the home page
 canonical, hreflang alternates plus `x-default`, robots, Open Graph (with image size and alt),
 article tags, Twitter card, theme-color, author, RSS and sitemap links, favicons and manifest
 links, optional verification metas and JSON-LD through `JsonLd.astro` (`@context` added,
-output escaped). `Analytics.astro` renders the Cloudflare beacon in production builds only, and
-only when `PUBLIC_ANALYTICS_TOKEN` is set, which it is not: Cloudflare injects the beacon at the
-edge (DEPLOY.md, "Analytics").
+output escaped). `Analytics.astro` works in production builds only: it loads the visit counters
+(Google Analytics and Yandex Metrica, `lib/analytics/`) when their ids are set, and renders the
+Cloudflare beacon only when `PUBLIC_ANALYTICS_TOKEN` is set, which it is not: Cloudflare injects
+the beacon at the edge (DEPLOY.md, "Analytics").
 Schema helpers live in `apps/web/src/lib/seo/`: `personSchema`, `websiteSchema`,
 `profilePageSchema`, `blogSchema`, `collectionPageSchema`, `blogPostingSchema`,
 `projectsPageSchema`, `projectSchema`, `breadcrumbSchema`, `countWords`, plus `ogImageUrl` (`og.ts`) and the title helpers

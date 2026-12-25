@@ -212,8 +212,8 @@ A full-bleed **accent** block, text in `on-accent`:
 - Right: social links as a mono list (GitHub, Telegram, LinkedIn, Instagram), each with `↗`.
 - Tagline `Think beyond limits.` in `hand` style, slightly rotated.
 - Bottom: the giant **name** again, clipped by the bottom edge, letters rising on scroll.
-- A `BACK TO TOP ↑` label link, and next to it a `MOTION: ON / OFF` switch that stops every
-  looping or decorative motion on the site (the tape, the capsule, the dots of the meeting,
+- A `BACK TO TOP ↑` label link, next to it a link to the privacy page, and a
+  `MOTION: ON / OFF` switch that stops every looping or decorative motion on the site (the tape, the capsule, the dots of the meeting,
   pulsing dots, cursor, smooth scrolling, reveals) and remembers the choice.
 
 ### 3.4 Page transition
@@ -555,6 +555,8 @@ zoom, carousels, tags and filters, hover effects on pictures, a second column of
   It is built once per language (`/404.html` and `/uz/404.html`), so a missing Uzbek path
   gets a page that is Uzbek from header to footer.
 - **Tag page** `/blog/tag/<tag>`: same as the blog index with the tag as the title.
+- **Privacy** `/privacy/`: the blog index's page head, then short sections in the article
+  typography without a drop cap. Linked only from the footer.
 
 ## 7. Motion
 

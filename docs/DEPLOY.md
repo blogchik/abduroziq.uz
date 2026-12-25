@@ -218,6 +218,43 @@ scheduled workflow off after 60 days without activity in a public repository; Ac
 
 ## Analytics
 
+Three services count visits:
+
+| Service | How it is added | Cookies | Not counted |
+|---|---|---|---|
+| Cloudflare Web Analytics | injected at the edge by Cloudflare | none | EU visitors |
+| Google Analytics 4 | `PUBLIC_GOOGLE_ANALYTICS_ID` (`G-...`) | yes | EEA, UK, Switzerland |
+| Yandex Metrica | `PUBLIC_YANDEX_METRICA_ID` (a number) | yes | EEA, UK, Switzerland |
+
+### Google Analytics and Yandex Metrica
+
+`Analytics.astro` loads `lib/analytics/visits.ts` in production builds when at least one id is
+set in `apps/web/.env.production`. Emptying an id turns that counter off. The ids are public
+values: every visitor's browser receives them.
+
+- **No cookie banner** (DESIGN 9). Both services set cookies, so neither is loaded for visitors
+  from the European Economic Area, the United Kingdom and Switzerland, where the law asks for
+  consent first. The country is read from Cloudflare's `/cdn-cgi/trace` on the site's own domain;
+  when it is unknown, nothing is loaded (`lib/analytics/country.ts`). The terms of both services
+  ask for a privacy notice: that is `/privacy/`, linked in the footer. Keep its text
+  (`packages/content/i18n/<locale>/privacy.json`) in step with what is switched on here.
+- **Speed.** The scripts are requested after the page has loaded and the browser is idle.
+- **What is never counted.** Anything but `https://abduroziq.uz` (so `pnpm preview` and the
+  end-to-end suite) and automated browsers (so Lighthouse, also in the weekly check of the live
+  site). Lighthouse therefore does not measure the weight of the two scripts either.
+- **Page views** are sent from `astro:page-load`, because `<ClientRouter />` changes pages without
+  a page load. The automatic ones must stay off, or a view is counted twice: in Google Analytics
+  Admin -> Data streams -> `abduroziq.uz` -> Enhanced measurement -> Page views, "Page changes
+  based on browser history events" is unticked. Leave it so.
+- **Off on purpose:** Metrica's Session Replay (`webvisor`) and Google's advertising cookies
+  (consent mode, `ad_*` denied).
+- `e2e/analytics.spec.ts` checks all of this against the build, with the two services stubbed.
+
+The dashboards: https://analytics.google.com (account `Abduroziq`, property `abduroziq.uz`) and
+https://metrika.yandex.ru (tag `abduroziq.uz`).
+
+### Cloudflare Web Analytics
+
 Cloudflare Web Analytics runs through **automatic setup**: Cloudflare injects its beacon into
 the HTML at the edge, so nothing in the repository adds it. The site was added in November 2026
 (dashboard: Observability -> Analytics -> Web analytics -> `abduroziq.uz`) with the setting
@@ -231,7 +268,7 @@ dashboard, put the token in `PUBLIC_ANALYTICS_TOKEN`, deploy, and check that the
 exactly one `beacon.min.js`.
 
 Workers metrics (requests, errors) are under Workers & Pages -> `abduroziq-uz` -> Metrics. No
-Content-Security-Policy is set, so the analytics script is not blocked.
+Content-Security-Policy is set, so the analytics scripts are not blocked.
 
 ## Things to know
 
