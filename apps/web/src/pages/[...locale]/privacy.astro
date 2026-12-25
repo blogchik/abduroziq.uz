@@ -1,0 +1,118 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { profile } from '@abduroziq/content';
+import BlogHeader from '@/components/blog/BlogHeader.astro';
+import ProseLink from '@/components/blog/Link.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localeParam, locales, resolveLocale, t } from '@/i18n';
+import { breadcrumbSchema } from '@/lib/seo/schema';
+import '@/styles/prose.css';
+
+/**
+ * The privacy page (DESIGN 6.4): which visit counters the site uses, what they keep and how to
+ * opt out. The terms of Google Analytics and Yandex Metrica ask for it. The text must match what
+ * `Analytics.astro` really loads (docs/DEPLOY.md, "Analytics").
+ */
+export const getStaticPaths = (() =>
+  locales.map((locale) => ({ params: { locale: localeParam(locale) } }))) satisfies GetStaticPaths;
+
+const locale = resolveLocale(Astro.params.locale);
+
+interface Section {
+  title: string;
+  text: string[];
+  links?: { href: string; label: string }[];
+}
+
+const sections: Section[] = [
+  {
+    title: t(locale, 'privacy.counted.title'),
+    text: [t(locale, 'privacy.counted.text'), t(locale, 'privacy.counted.off')],
+  },
+  {
+    title: t(locale, 'privacy.cookies.title'),
+    text: [t(locale, 'privacy.cookies.text'), t(locale, 'privacy.cookies.local')],
+  },
+  { title: t(locale, 'privacy.europe.title'), text: [t(locale, 'privacy.europe.text')] },
+  {
+    title: t(locale, 'privacy.optOut.title'),
+    text: [t(locale, 'privacy.optOut.text')],
+    links: [
+      {
+        href: 'https://support.google.com/analytics/answer/181881',
+        label: t(locale, 'privacy.optOut.google'),
+      },
+      {
+        href: 'https://yandex.com/support/metrica/en/general/opt-out',
+        label: t(locale, 'privacy.optOut.metrica'),
+      },
+    ],
+  },
+  {
+    title: t(locale, 'privacy.data.title'),
+    text: [t(locale, 'privacy.data.text')],
+    links: [
+      {
+        href: 'https://policies.google.com/technologies/partner-sites',
+        label: t(locale, 'privacy.data.google'),
+      },
+      {
+        href: 'https://yandex.com/legal/metrica_termsofuse/',
+        label: t(locale, 'privacy.data.metrica'),
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  path="/privacy/"
+  title={t(locale, 'seo.privacy.title')}
+  description={t(locale, 'seo.privacy.description')}
+  seo={{
+    jsonLd: breadcrumbSchema(locale, [
+      { name: t(locale, 'common.nav.home'), path: '/' },
+      { name: t(locale, 'privacy.title'), path: '/privacy/' },
+    ]),
+  }}
+>
+  <BlogHeader title={t(locale, 'privacy.title')} subtitle={t(locale, 'privacy.intro')} />
+
+  <div class="privacy shell">
+    <div class="prose prose--note type-article-body">
+      {sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          {section.text.map((text) => (
+            <p>{text}</p>
+          ))}
+          {section.links && (
+            <ul>
+              {section.links.map((link) => (
+                <li>
+                  <ProseLink href={link.href}>{link.label}</ProseLink>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))}
+      <h2>{t(locale, 'privacy.contact.title')}</h2>
+      <p>
+        {t(locale, 'privacy.contact.text')}{' '}
+        <ProseLink href={`mailto:${profile.email}`}>{profile.email}</ProseLink>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .privacy {
+    margin-block-start: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  }
+
+  .privacy h2:first-child {
+    margin-block-start: 0;
+  }
+</style>

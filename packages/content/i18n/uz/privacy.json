@@ -1,0 +1,34 @@
+{
+  "title": "Maxfiylik",
+  "intro": "Bu sayt nimani hisoblaydi va undan qanday voz kechish mumkin",
+  "counted": {
+    "title": "Nima hisoblanadi",
+    "text": "Saytga qancha odam kirgani, qaysi sahifalar ochilgani, tashrif qayerdan kelgani hamda qaysi mamlakat, brauzer va qurilmadan ekanini ko'rish uchun Cloudflare Web Analytics, Google Analytics va Yandex Metrica'dan foydalanaman. Yandex Metrica sahifaning qayeri bosilganini ham ko'rsatadi.",
+    "off": "Tashrifni yozib olish va reklama funksiyalari o'chirilgan. Saytda akkaunt ham, forma ham yo'q, shuning uchun hisoblagichlar bu yerdan ismingizni yoki pochtangizni bilib olmaydi."
+  },
+  "cookies": {
+    "title": "Cookie fayllari",
+    "text": "Google Analytics va Yandex Metrica brauzeringizda _ga va _ym_uid kabi cookie saqlaydi, shunda ikkinchi tashrifingiz yangi odam deb hisoblanmaydi. Ular ko'pi bilan ikki yil turadi. Cloudflare cookie qo'ymaydi.",
+    "local": "Tanlagan mavzu va harakat sozlamangiz ham brauzeringizda saqlanadi va hech qayerga yuborilmaydi."
+  },
+  "europe": {
+    "title": "Yevropadan kirganlar",
+    "text": "Yevropa iqtisodiy hududi, Buyuk Britaniya va Shveytsariyadan kirganlar uchun Google Analytics va Yandex Metrica yuklanmaydi. Mamlakatni bilish uchun sahifa shu saytni tarqatadigan Cloudflare'dan so'raydi. Javob saqlanmaydi."
+  },
+  "optOut": {
+    "title": "Qanday voz kechish mumkin",
+    "text": "Brauzeringizda bu sayt uchun cookie yoki skriptlarni bloklang yoki xizmatlarning o'zi taklif qiladigan qo'shimchani o'rnating. Sayt ularsiz ham xuddi shunday ishlaydi.",
+    "google": "Google Analytics'ni o'chiradigan qo'shimcha",
+    "metrica": "Yandex Metrica'ni o'chiradigan qo'shimcha"
+  },
+  "data": {
+    "title": "Ma'lumot kimda saqlanadi",
+    "text": "Google va Yandex ma'lumotni o'z serverlarida saqlaydi va undan o'z shartlari asosida foydalanishi mumkin.",
+    "google": "Google shunday saytlardan kelgan ma'lumotdan qanday foydalanadi",
+    "metrica": "Yandex Metrica'dan foydalanish shartlari"
+  },
+  "contact": {
+    "title": "Savollar",
+    "text": "Menga yozing:"
+  }
+}

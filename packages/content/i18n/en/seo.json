@@ -15,6 +15,10 @@
     "title": "Building: products I design, build and run",
     "description": "Products that Abduroziq Jabborov, a Product Engineer in Tashkent, designs, builds and runs: what each one is, his role in it and where it stands."
   },
+  "privacy": {
+    "title": "Privacy: what this site counts",
+    "description": "Which visit counters abduroziq.uz uses, what they collect, which cookies they set, where they are off and how to turn them off yourself."
+  },
   "tag": {
     "title": "Posts tagged “{tag}”",
     "description": "All posts by Abduroziq tagged “{tag}”: notes on building digital products, design and engineering."

@@ -4,13 +4,13 @@ import Arrow from '@/components/ui/Arrow.astro';
 import ArrowLink from '@/components/ui/ArrowLink.astro';
 import GiantName from '@/components/ui/GiantName.astro';
 import SectionLabel from '@/components/ui/SectionLabel.astro';
-import { t, type Locale } from '@/i18n';
+import { localePath, t, type Locale } from '@/i18n';
 
 /**
  * Footer, section `04 — Contact` (DESIGN 3.3): a full-bleed accent block. Label and year,
- * "Say hello" and the e-mail, socials as a hairline list, the tagline in hand, back to top,
- * the motion switch, and the giant name clipped by the bottom edge (letters rise as it
- * enters, via the kit).
+ * "Say hello" and the e-mail, socials as a hairline list, the tagline in hand, the motion
+ * switch, the privacy page, back to top, and the giant name clipped by the bottom edge (letters
+ * rise as it enters, via the kit).
  *
  * Spacing: the section gap above the footer is dropped when the page's main content ends
  * with an ink band (`surface-ink` as the last child of <main>), or always with `flush`.
@@ -88,6 +88,10 @@ const year = new Date().getFullYear();
             <span data-when="off">{t(locale, 'common.motion.off')}</span>
           </span>
         </button>
+        <ArrowLink
+          href={localePath(locale, '/privacy/')}
+          label={t(locale, 'common.footer.privacy')}
+        />
         <ArrowLink href="#top" direction="up" label={t(locale, 'common.footer.backToTop')} />
       </div>
     </div>

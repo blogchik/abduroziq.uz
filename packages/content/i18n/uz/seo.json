@@ -15,6 +15,10 @@
     "title": "Loyihalar: men qurayotgan va yuritayotgan mahsulotlar",
     "description": "Toshkentdagi mahsulot muhandisi Jabborov Abduroziq loyihalayotgan, qurayotgan va yuritayotgan mahsulotlar: har biri nima, undagi roli va holati."
   },
+  "privacy": {
+    "title": "Maxfiylik: bu sayt nimalarni hisoblaydi",
+    "description": "abduroziq.uz qaysi hisoblagichlardan foydalanadi, ular nimani yig'adi, qanday cookie qo'yadi, qayerda o'chirilgan va ularni qanday o'chirish mumkin."
+  },
   "tag": {
     "title": "“{tag}” tegli yozuvlar",
     "description": "Abduroziqning “{tag}” tegi bilan belgilangan yozuvlari: raqamli mahsulotlar yaratish, dizayn va muhandislik haqida qaydlar."

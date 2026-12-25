@@ -1,0 +1,34 @@
+{
+  "title": "Privacy",
+  "intro": "What this site counts, and how to opt out",
+  "counted": {
+    "title": "What is counted",
+    "text": "I use Cloudflare Web Analytics, Google Analytics and Yandex Metrica to see how many people visit this site, which pages they open, where they came from, and what country, browser and device they use. Yandex Metrica also shows where on a page people click.",
+    "off": "Session recording and advertising features are turned off. The site has no accounts and no forms, so the counters never learn your name or your e-mail from it."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "text": "Google Analytics and Yandex Metrica keep cookies in your browser, such as _ga and _ym_uid, so that a second visit is not counted as a new person. They last up to two years. Cloudflare sets none.",
+    "local": "Your choice of theme and motion is also kept in your browser. It is never sent anywhere."
+  },
+  "europe": {
+    "title": "Visitors from Europe",
+    "text": "Google Analytics and Yandex Metrica are not loaded for visitors from the European Economic Area, the United Kingdom and Switzerland. To know the country, the page asks Cloudflare, which already serves this site. The answer is not stored."
+  },
+  "optOut": {
+    "title": "How to opt out",
+    "text": "Block cookies or scripts for this site in your browser, or install the opt-out add-ons that the services offer. The site works the same without them.",
+    "google": "Google Analytics opt-out add-on",
+    "metrica": "Yandex Metrica opt-out add-on"
+  },
+  "data": {
+    "title": "Who handles the data",
+    "text": "Google and Yandex store the data on their own servers and may use it under their own terms.",
+    "google": "How Google uses data from sites like this one",
+    "metrica": "Yandex Metrica terms of use"
+  },
+  "contact": {
+    "title": "Questions",
+    "text": "Write to me:"
+  }
+}
