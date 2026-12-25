@@ -16,3 +16,8 @@ minimumReleaseAge: 1440
 # Remove once satori ships a release that depends on a patched fflate.
 overrides:
   'satori>fflate': '0.7.5'
+  # css-what < 8.1.0 (GHSA-4x64-245j-54h4 and two more) and domutils < 4.1.0 (GHSA-qx47-vpjg-465w and
+  # others). svgo 4.1.0, the newest release, still asks for css-what 7 and css-select 6; css-select 7
+  # brings the patched domutils. Remove once svgo itself depends on css-what 8.1 and css-select 7.
+  'svgo>css-select': '7.0.0'
+  'svgo>css-what': '8.1.0'
