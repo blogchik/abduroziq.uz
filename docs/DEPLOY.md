@@ -243,11 +243,17 @@ values: every visitor's browser receives them.
   end-to-end suite) and automated browsers (so Lighthouse, also in the weekly check of the live
   site). Lighthouse therefore does not measure the weight of the two scripts either.
 - **Page views** are sent from `astro:page-load`, because `<ClientRouter />` changes pages without
-  a page load. The automatic ones must stay off, or a view is counted twice: in Google Analytics
-  Admin -> Data streams -> `abduroziq.uz` -> Enhanced measurement -> Page views, "Page changes
-  based on browser history events" is unticked. Leave it so.
-- **Off on purpose:** Metrica's Session Replay (`webvisor`) and Google's advertising cookies
-  (consent mode, `ad_*` denied).
+  a page load. The one exception is the page a visit starts on, which Google's tag counts by
+  itself. In Google Analytics Admin -> Data streams -> `abduroziq.uz` -> Enhanced measurement ->
+  Page views, "Page changes based on browser history events" is unticked. Leave it so, or the
+  other views are counted twice.
+- **Off on purpose:** Metrica's Session Replay (`webvisor`), and in its Settings -> Data use and
+  security the market reports and the advanced tracking (contact data for advertising); Google's
+  advertising cookies (consent mode, `ad_*` denied).
+- **Metrica and advertising.** Its script still matches the visitor's browser with ad networks
+  (`yandex.ru/an/mapuid`), and the privacy page says so. "Enable restricted mode" in the same
+  settings limits Metrica to first-party cookies, at the price of search phrases, demographics and
+  the robot reports. If it is ever switched on, change the privacy page too.
 - `e2e/analytics.spec.ts` checks all of this against the build, with the two services stubbed.
 
 The dashboards: https://analytics.google.com (account `Abduroziq`, property `abduroziq.uz`) and

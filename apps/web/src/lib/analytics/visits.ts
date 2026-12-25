@@ -7,11 +7,13 @@
  * - Nothing is fetched before the page has loaded and the browser is idle: the counters do not
  *   compete with the page itself.
  * - They are not loaded for visitors from countries that ask for consent first (`country.ts`).
- * - `<ClientRouter />` changes pages without a page load, so every page view is sent from
- *   `astro:page-load`, and the automatic ones are off: `send_page_view: false` for Google
- *   (together with "Page changes based on browser history events", off in the data stream's
- *   settings) and `defer: true` for Metrica. Views that happen before the counters are ready
- *   wait in a list, so the page a visitor landed on is not lost.
+ * - `<ClientRouter />` changes pages without a page load, so page views are sent from
+ *   `astro:page-load`. Views that happen before the counters are ready wait in a list, so the page
+ *   a visitor landed on is not lost.
+ * - No page is counted twice. Metrica's automatic view is off (`defer: true`). Google's tag always
+ *   sends one for the page it starts on (`send_page_view: false` does not stop it, seen on the
+ *   live site in December 2026), so that page is left to it. "Page changes based on browser
+ *   history events" is off in the data stream's settings.
  */
 import { countryFromTrace, isCounted } from './country';
 
@@ -41,7 +43,10 @@ function loadScript(src: string): void {
   document.head.append(script);
 }
 
-/** https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications */
+/**
+ * Counts the current page by itself, through the tag's automatic view: send only the others.
+ * https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications
+ */
 function google(id: string): Send {
   const layer = ((window as CounterWindow).dataLayer ??= []);
   function gtag(..._args: unknown[]): void {
@@ -57,7 +62,7 @@ function google(id: string): Send {
     analytics_storage: 'granted',
   });
   gtag('js', new Date());
-  gtag('config', id, { send_page_view: false });
+  gtag('config', id);
   loadScript(`https://www.googletagmanager.com/gtag/js?id=${id}`);
   return ({ url, title, referrer }) =>
     gtag('event', 'page_view', {
@@ -67,7 +72,10 @@ function google(id: string): Send {
     });
 }
 
-/** https://yandex.com/support/metrica/en/code/counter-spa-setup */
+/**
+ * Counts only what it is sent, the current page too.
+ * https://yandex.com/support/metrica/en/code/counter-spa-setup
+ */
 function metrica(id: string): Send {
   const win = window as CounterWindow;
   // The queue of Metrica's own snippet: calls wait in `ym.a` until tag.js has loaded.
@@ -138,8 +146,15 @@ export async function countVisits({ origin, googleId, metricaId }: VisitCounters
   }
 
   const counters: Send[] = [];
-  if (googleId) counters.push(google(googleId));
-  if (metricaId) counters.push(metrica(metricaId));
+  if (googleId) {
+    const toGoogle = google(googleId);
+    waiting.slice(0, -1).forEach(toGoogle);
+    counters.push(toGoogle);
+  }
+  if (metricaId) {
+    const toMetrica = metrica(metricaId);
+    waiting.forEach(toMetrica);
+    counters.push(toMetrica);
+  }
   send = (view) => counters.forEach((counter) => counter(view));
-  waiting.forEach(send);
 }

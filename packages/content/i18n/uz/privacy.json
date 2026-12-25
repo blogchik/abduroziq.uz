@@ -4,7 +4,7 @@
   "counted": {
     "title": "Nima hisoblanadi",
     "text": "Saytga qancha odam kirgani, qaysi sahifalar ochilgani, tashrif qayerdan kelgani hamda qaysi mamlakat, brauzer va qurilmadan ekanini ko'rish uchun Cloudflare Web Analytics, Google Analytics va Yandex Metrica'dan foydalanaman. Yandex Metrica sahifaning qayeri bosilganini ham ko'rsatadi.",
-    "off": "Tashrifni yozib olish va reklama funksiyalari o'chirilgan. Saytda akkaunt ham, forma ham yo'q, shuning uchun hisoblagichlar bu yerdan ismingizni yoki pochtangizni bilib olmaydi."
+    "off": "Tashrifni yozib olish va Google'ning reklama funksiyalari o'chirilgan. Saytda akkaunt ham, forma ham yo'q, shuning uchun hisoblagichlar bu yerdan ismingizni yoki pochtangizni bilib olmaydi."
   },
   "cookies": {
     "title": "Cookie fayllari",
@@ -23,7 +23,7 @@
   },
   "data": {
     "title": "Ma'lumot kimda saqlanadi",
-    "text": "Google va Yandex ma'lumotni o'z serverlarida saqlaydi va undan o'z shartlari asosida foydalanishi mumkin.",
+    "text": "Google va Yandex ma'lumotni o'z serverlarida saqlaydi va undan o'z shartlari asosida foydalanishi mumkin. Yandex undan reklama uchun ham foydalanadi: brauzeringizga bergan identifikatorini reklama tarmoqlarinikiga, jumladan Google'nikiga bog'laydi.",
     "google": "Google shunday saytlardan kelgan ma'lumotdan qanday foydalanadi",
     "metrica": "Yandex Metrica'dan foydalanish shartlari"
   },

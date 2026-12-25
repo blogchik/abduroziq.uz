@@ -4,7 +4,7 @@
   "counted": {
     "title": "What is counted",
     "text": "I use Cloudflare Web Analytics, Google Analytics and Yandex Metrica to see how many people visit this site, which pages they open, where they came from, and what country, browser and device they use. Yandex Metrica also shows where on a page people click.",
-    "off": "Session recording and advertising features are turned off. The site has no accounts and no forms, so the counters never learn your name or your e-mail from it."
+    "off": "Session recording is turned off, and so are Google's advertising features. The site has no accounts and no forms, so the counters never learn your name or your e-mail from it."
   },
   "cookies": {
     "title": "Cookies",
@@ -23,7 +23,7 @@
   },
   "data": {
     "title": "Who handles the data",
-    "text": "Google and Yandex store the data on their own servers and may use it under their own terms.",
+    "text": "Google and Yandex store the data on their own servers and may use it under their own terms. Yandex also uses it for advertising: it matches the identifier it gives your browser with those of ad networks, Google's among them.",
     "google": "How Google uses data from sites like this one",
     "metrica": "Yandex Metrica terms of use"
   },

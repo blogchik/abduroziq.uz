@@ -108,23 +108,26 @@ test.describe('on the live address', () => {
     ];
 
     if (googleId) {
+      // Google's tag counts the page it starts on by itself: sending that one too counts it twice.
       await expect
         .poll(async () => (await counted(page)).google.filter((call) => call[1] === 'page_view'))
         .toEqual(
-          views.map(({ url, title, referrer }) => [
-            'event',
-            'page_view',
-            { page_location: url, page_title: title, page_referrer: referrer },
-          ]),
+          views
+            .slice(1)
+            .map(({ url, title, referrer }) => [
+              'event',
+              'page_view',
+              { page_location: url, page_title: title, page_referrer: referrer },
+            ]),
         );
       const { google } = await counted(page);
-      // Consent comes first, and the automatic page view is off.
+      // Consent comes first.
       expect(google[0]).toEqual([
         'consent',
         'default',
         expect.objectContaining({ ad_storage: 'denied', analytics_storage: 'granted' }),
       ]);
-      expect(google).toContainEqual(['config', googleId, { send_page_view: false }]);
+      expect(google).toContainEqual(['config', googleId]);
     }
     if (metricaId) {
       await expect
