@@ -1,19 +1,53 @@
 ## Bu nima
 
-Ish va shaxsiy hayot uchun sokin rejalashtirgich. Avval iOS'da chiqadi, birinchi reliz esa bitta ishni yaxshi qiladi: vazifalar. Loyihalar, jadval va qaydlar allaqachon chizilgan, ular undan keyin keladi.
+TAVRYN ish va shaxsiy hayot uchun sokin rejalashtirgich. Vazifalar, loyihalar, kalendar va qaydlar bitta iPhone ilovasida turadi, ular bilan birga esa hammasi ustida ishlaydigan yordamchi Tavi bor. Logotipidan serverigacha o'zim loyihalayman va quraman.
+
+Batafsil tanishuv va kutish ro'yxati: [tavryn.uz](https://tavryn.uz/uz/).
+
+## Ilovada nimalar bor
+
+- **Home** kun haqidagi qisqa xat bo'lib ochiladi: hozir nima qilish kerak, keyin nima keladi, nima kechikdi va qanchasi bajarildi. Uni telefonning o'zida oddiy qoidalar yozadi, hech qanday model qatnashmaydi.
+- **Vazifalar**da bir yoki ikki sanali muddat, beshta holat, muhimlik darajasi, eslatma va takrorlash bor. Vazifani gap qilib yozsa ham bo'ladi, inglizcha yoki o'zbekcha: "ertaga soat 15:00" ham "tomorrow 3pm" kabi tushuniladi.
+- **Loyihalar** vazifalar bo'limining ichida, ro'yxat yoki doska ko'rinishida. Kechikkan vazifasi bor loyiha buni o'zi aytadi.
+- **Jadval** ilovaning yagona kalendari, beshta ko'rinishi bor. Vazifani kerakli soatga tortib qo'yib rejalashtirasiz, iPhone'ning o'z kalendarlari ham yonida ko'rinadi.
+- **Qaydlar** bloklardan yig'ilgan sahifalar. Bitta qator haqiqiy vazifaga aylanishi mumkin va u hamma joyda o'sha bitta vazifa bo'lib qoladi.
+- **Ilovadan tashqarida** vidjetlar, Live Activities, javob bersa bo'ladigan eslatmalar, Control Center va Siri bor.
+
+## Tavi
+
+Tavi hozir TAVRYN'ning eng katta qismi: matn yoki ovoz bilan davom etadigan bitta suhbat. Odam o'zi yoqmaguncha u o'chiq turadi.
+
+- Ilovadagi narsalar bilan ishlaydi: vazifa qo'shadi, uchrashuvni ko'chiradi, qaydni topadi. Har bir o'zgarish Undo tugmasi bor karta bo'lib ko'rinadi, birdaniga uchtadan ko'p o'zgarish kerak bo'lsa, avval so'raydi.
+- Odam ulagan narsalarni o'qiy oladi: tanlangan Telegram chatlari, iCloud Calendar, Google Calendar va Gmail. Chatda kimdir biror narsa so'rasa, Tavi vazifa qo'shadi va buni aytadi. Tushunarsiz joyi bo'lsa, so'raydi.
+- Muhim narsalarni eslab qoladi va ularni alohida sahifada ko'rsatadi. U yerda har bir ma'lumotni tuzatish yoki unuttirish mumkin.
 
 ## Qanday qurilmoqda
 
 - Ilova SwiftUI'da yozilgan. Har bir o'zgarish avval telefonda saqlanadi, shuning uchun internetsiz ham ishlaydi.
-- Sinxronlash o'zimizning protokolda: vazifaning har bir maydoni alohida birlashadi, shuning uchun ikki qurilmadagi o'zgarishlar bir-birini o'chirib yubormaydi.
-- Server NestJS, Fastify va PostgreSQL'da. Apple yoki Google orqali kiriladi, o'chirilgan hisobni esa yetti kun ichida qaytarish mumkin.
-- Ranglar, shrift va oraliqlar bitta dizayn tizimida turadi va to'g'ridan-to'g'ri Swift kodiga aylanadi. Uning ochiq sayti: [design.tavryn.uz](https://design.tavryn.uz).
-- Sakkiz xil kayfiyatli kichik yordamchi Tavi'ning allaqachon o'z bo'limi bor. U bilan gaplashish keyinroq qo'shiladi.
+- Sinxronlash o'zimizning protokolda: har bir maydon alohida birlashadi, shuning uchun ikki qurilmadagi o'zgarishlar bir-birini o'chirib yubormaydi. Bu haqda [alohida maqola yozganman](/uz/blog/offline-first-sync-har-bir-maydon/).
+- Server NestJS, Fastify va PostgreSQL'da. Tavi ham shu yerda ishlaydi va sinxronlash uchun u shunchaki yana bitta qurilma: o'zgarishlari ikkinchi telefondan kelgandek keladi va xuddi shunday bekor qilinadi.
+- Tashqaridan kelgan xabar Tavi'ga buyruq bera olmaydi. Uni o'qiydigan qism faqat vazifa, tadbir yoki qayd taklif qila oladi, biror narsa saqlanishidan oldin esa taklifni kod tekshiradi.
+- Qaydlar muharriri TextKit 2 ustida o'zim qurgan matn oynasi, chunki SwiftUI'ning tayyor muharriri ikki qator orasida vazifa kartasini ushlab tura olmaydi.
+- Ranglar, shrift va 210 ta komponent bitta dizayn tizimida turadi, uning tokenlari to'g'ridan-to'g'ri Swift kodiga aylanadi. Ochiq sayti: [design.tavryn.uz](https://design.tavryn.uz/uz/).
 
-Uni hozir hamma narsani qanday qursam, shunday quryapman: men loyihalayman va hal qilaman, kodda AI agentlar yordam beradi, har bir qaror esa qabul qilinishidan oldin yozib qo'yiladi.
+Uni hozir hamma narsani qanday qursam, shunday quryapman: men loyihalayman va hal qilaman, kodda AI agentlar yordam beradi, qarorlar esa yozib boriladi.
+
+## Yo'lda nimalar o'zgardi
+
+### Avval faqat vazifalar, keyin qolgani
+
+10-dekabrga kelib har bir bo'limning birinchi ekranlari bor edi. Men birinchi relizni faqat vazifalargacha qisqartirdim va qolganini yashirib qo'ymay, koddan ham, sinxronlash protokolidan ham butunlay olib tashladim. Keyin vazifalarni noldan qayta qurdim, kalendar, loyihalar va qaydlarni esa bittalab qaytardim: har biri qurilishidan oldin qaytadan chizildi. Oxirgisi, qaydlar, 22-dekabrda qaytdi.
+
+### Bor bilganini aytib bergan yordamchi
+
+Tavi'dan "Men haqimda nimalarni bilasan?" deb so'radim va u butun xotirasini to'kib soldi: serverlar, narxlar, boshqa odamlar va orasida men haqimda bir-ikki og'iz gap. Bilgan har bir ma'lumoti har bir xabarga qo'shilib ketayotgan ekan. Endi unga faqat savolga mos keladigani beriladi, qolganini kerak bo'lganda o'zi qidirib topadi.
+
+### Ovozli o'zbekcha
+
+Jonli suhbatda Tavi o'zbekchani yomon tushunardi. Ovozli model eshitib, ilg'aganini uzatardi, noto'g'ri eshitilgan so'z esa Tavi'ga yetmasdan yo'qolardi. Endi har bir savolni ikkinchi model ovozdan alohida yozib oladi va Tavi o'sha matnga javob beradi.
 
 ## Hozirgi holat
 
-TAVRYN ishlab chiqilmoqda. Ilova iPhone'imda ishlaydi: kunlik vazifalar bilan bosh ekran, qidiruv, sozlamalar, profil va kirish. Hozir staging server sozlanmoqda. Keyingi qadam: ikki telefonda kiradigan va birida yaratilgan vazifani ikkinchisida ko'rsatadigan test build.
+TAVRYN ishlab chiqilmoqda, hali App Store'da ham, TestFlight'da ham yo'q. Birinchi reliz uchun kerakli qism qurilgan va iPhone'imda staging server bilan ishlayapti. Oldinda production server, bitta hisobni ikki telefonda sinash va yuklama sinovi turibdi. Gmail ham qurilgan, lekin uni hali haqiqiy pochta bilan sinamaganman.
 
-Quyidagi rasmlar dizayndan olingan, shuning uchun ba'zilarida birinchi relizdan keyin keladigan ekranlar bor.
+Pastdagi telefonlarda ilova ekranlari dizayn kutubxonasidan olingan. Ulardagi vazifalar va odamlar o'ylab topilgan.

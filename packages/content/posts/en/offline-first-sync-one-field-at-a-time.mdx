@@ -98,6 +98,12 @@ The server stores each value as bytes and gives the same bytes back. It never pa
 
 That was deliberate. End-to-end encryption is a concrete plan for a later version of the protocol, not a maybe. The `enc` field already exists for it, and a sealed value will travel through the same server untouched, because the server never needed to read it in the first place.
 
+<Note label="Update, 31 December 2026">
+  This plan has changed. TAVRYN now has Tavi, an assistant that works on the server, and a server
+  that can't read a task can't help with it. So end-to-end encryption is no longer planned. The sync
+  core still never parses a value. Tavi reads the content, and only for people who have turned it on.
+</Note>
+
 ## Why I didn't use a ready engine
 
 I looked at the options before writing anything:

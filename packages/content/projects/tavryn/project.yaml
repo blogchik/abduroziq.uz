@@ -2,15 +2,16 @@ name: TAVRYN
 order: 3
 year: '2026'
 status: building
+url: https://tavryn.uz
 role:
   en: Design and engineering
   uz: Dizayn va muhandislik
 summary:
-  en: A calm planner for iOS, built in SwiftUI. The first release is about tasks.
-  uz: iOS uchun sokin rejalashtirgich, SwiftUI'da qurilmoqda. Birinchi reliz vazifalar haqida.
+  en: A calm planner for iPhone. Tasks, projects, a calendar and notes, with Tavi working across them.
+  uz: iPhone uchun sokin rejalashtirgich. Vazifalar, loyihalar, kalendar va qaydlar, hammasining ustida esa Tavi ishlaydi.
 description:
-  en: 'TAVRYN is a calm planner for iOS that I design and build: what it is, how it is built and where it stands today.'
-  uz: 'TAVRYN: men loyihalab qurayotgan iOS uchun sokin rejalashtirgich. Bu nima, qanday qurilmoqda va hozir qaysi bosqichda.'
+  en: 'TAVRYN is a calm planner for iPhone that I design and build: what is in it, what its assistant Tavi does and where it stands today.'
+  uz: 'TAVRYN: men loyihalab qurayotgan iPhone uchun sokin rejalashtirgich. Unda nimalar bor, yordamchi Tavi nima qiladi va u hozir qaysi bosqichda.'
 stack:
   - Figma
   - Swift
@@ -22,27 +23,62 @@ colors: ['#ECE8E7', '#DC6008']
 glyph: Tv
 cover: ./media/cover.webp
 coverAlt:
-  en: 'The TAVRYN logo and the line "Own your time. Shape your life." above two phones with the Home and Schedule screens.'
-  uz: 'TAVRYN logotipi va "Own your time. Shape your life." yozuvi, ostida Home va Schedule ekranlari ochilgan ikki telefon.'
+  en: 'The TAVRYN logo and the line "Own your time. Shape your life." above three phones with Tasks, Home and the chat with Tavi.'
+  uz: 'TAVRYN logotipi va "Own your time. Shape your life." yozuvi, ostida vazifalar, Home va Tavi bilan suhbat ochilgan uchta telefon.'
 gallery:
-  - image: ./media/home-and-schedule.webp
+  - image: ./media/home-and-tasks.webp
     alt:
-      en: 'Two TAVRYN screens on phones: Home with the day at a glance, projects and tasks, and Schedule with a week strip and events, next to five product principles.'
-      uz: "Telefonlarda TAVRYN'ning ikki ekrani: kun, loyihalar va vazifalar ko'rinadigan Home hamda hafta qatori va tadbirlar bilan Schedule, yonida beshta mahsulot tamoyili."
+      en: 'Three phones: Home as a letter that names the task for now, the Tasks list with the day counted at the top, and a new task typed as a sentence.'
+      uz: "Uchta telefon: hozirgi vazifani aytadigan xat ko'rinishidagi Home, tepasida kun hisoblangan vazifalar ro'yxati va gap qilib yozilayotgan yangi vazifa."
     caption:
-      en: Home and Schedule in the design. Schedule comes after the first release.
-      uz: Dizayndagi Home va Schedule. Jadval birinchi relizdan keyin keladi.
+      en: 'Home, Tasks and a task typed as a sentence.'
+      uz: 'Home, vazifalar va gap qilib yozilgan vazifa.'
+  - image: ./media/tavi.webp
+    alt:
+      en: 'Three phones with Tavi: a chat where it moves a meeting, a card with three changes and Undo, and a live talk by voice.'
+      uz: "Tavi bilan uchta telefon: uchrashuvni ko'chirgan suhbat, uchta o'zgarish va Undo tugmasi bor karta hamda jonli ovozli suhbat."
+    caption:
+      en: 'Tavi in the chat, what it changed, and a live talk.'
+      uz: "Tavi suhbatda, u o'zgartirgan narsalar va jonli suhbat."
+  - image: ./media/tavi-connectors.webp
+    alt:
+      en: 'Three phones: a question about a message from Telegram, a notification about an added task with Undo, and the list of connected services.'
+      uz: "Uchta telefon: Telegram'dan kelgan xabar haqidagi savol, qo'shilgan vazifa haqida Undo tugmali bildirishnoma va ulangan xizmatlar ro'yxati."
+    caption:
+      en: 'What is unclear it asks about. What is clear it saves, and says so.'
+      uz: "Noaniq bo'lsa so'raydi, aniq bo'lsa saqlaydi va xabar beradi."
+  - image: ./media/schedule.webp
+    alt:
+      en: 'Three phones with the Schedule: the day by the hour, the tray of tasks not planned yet, and the week.'
+      uz: 'Jadval ochilgan uchta telefon: soatma-soat kun, hali rejalanmagan vazifalar va hafta.'
+    caption:
+      en: 'Schedule: the day, what is not planned yet, and the week.'
+      uz: 'Jadval: kun, hali rejalanmaganlar va hafta.'
+  - image: ./media/projects-and-notes.webp
+    alt:
+      en: 'Three phones: a project as a board, the wall of notes, and a note with live tasks inside it.'
+      uz: "Uchta telefon: doska ko'rinishidagi loyiha, qaydlar devori va ichida jonli vazifalar bor qayd."
+    caption:
+      en: 'A project as a board, the notes, and tasks that live inside a note.'
+      uz: "Doska ko'rinishidagi loyiha, qaydlar va qayd ichida yashaydigan vazifalar."
   - image: ./media/widgets.webp
     alt:
-      en: 'Three home screen widgets for the next event, the day and the week, next to a lock screen with three short notifications.'
-      uz: "Keyingi tadbir, kun va hafta uchun uchta vidjet, yonida uchta qisqa bildirishnoma ko'rinib turgan qulflangan ekran."
+      en: 'A part of tavryn.uz titled "On every screen you already see", with four widgets and three Control Center buttons.'
+      uz: "tavryn.uz saytining \"On every screen you already see\" sarlavhali qismi: to'rtta vidjet va Control Center'ning uchta tugmasi."
     caption:
-      en: Widgets and notifications, designed but not built yet.
-      uz: 'Vidjetlar va bildirishnomalar: chizilgan, hali qurilmagan.'
-  - image: ./media/components.webp
+      en: 'Widgets and controls, as tavryn.uz shows them.'
+      uz: "Vidjetlar va tugmalar, tavryn.uz saytidagi ko'rinishi."
+  - image: ./media/dark.webp
     alt:
-      en: 'TAVRYN components on one board: task and event cards, the search field, the week strip, buttons, chips and progress.'
-      uz: "TAVRYN komponentlari bitta taxtada: vazifa va tadbir kartalari, qidiruv maydoni, hafta qatori, tugmalar, chiplar va progress."
+      en: 'Home, Tasks and Schedule on three phones in the dark theme.'
+      uz: "Qorong'i mavzudagi uchta telefonda Home, vazifalar va jadval."
     caption:
-      en: Every screen is built from these parts.
-      uz: "Har bir ekran shu qismlardan yig'iladi."
+      en: 'The same app at night.'
+      uz: "O'sha ilova, tunda."
+  - image: ./media/design-system.webp
+    alt:
+      en: 'The components page of design.tavryn.uz in the dark theme: a list of components and a task composer to try.'
+      uz: "design.tavryn.uz saytining qorong'i mavzudagi komponentlar sahifasi: komponentlar ro'yxati va sinab ko'rsa bo'ladigan vazifa yozish maydoni."
+    caption:
+      en: 'Every component can be tried on design.tavryn.uz.'
+      uz: "Har bir komponentni design.tavryn.uz saytida sinab ko'rsa bo'ladi."

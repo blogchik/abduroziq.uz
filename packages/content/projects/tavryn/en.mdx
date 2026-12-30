@@ -1,19 +1,53 @@
 ## What it is
 
-A calm planner for work and personal life. It starts on iOS, and the first release does one thing well: tasks. Projects, the schedule and notes are already designed and come after it.
+TAVRYN is a calm planner for work and personal life. Tasks, projects, a calendar and notes sit in one iPhone app, together with Tavi, an assistant that works across all of them. I design it and build it, from the logo to the server.
+
+A longer tour and the waitlist are at [tavryn.uz](https://tavryn.uz).
+
+## What is in the app
+
+- **Home** opens as a short letter about the day: what to do now, what comes next, what is late and how much is done. Plain rules write it on the phone, with no model involved.
+- **Tasks** have a deadline of one date or two, five statuses, priorities, reminders and repeats. You can type one as a sentence, in English or in Uzbek: "ertaga soat 15:00" works as well as "tomorrow 3pm".
+- **Projects** live inside Tasks, as a list or a board. The one with a late task says so itself.
+- **Schedule** is the app's one calendar, with five views. You plan a task by dragging it onto an hour, and the iPhone's own calendars show beside it.
+- **Notes** are pages made of blocks. A line can become a real task, and it stays the same task everywhere.
+- **Outside the app** there are widgets, Live Activities, reminders you can answer, Control Center and Siri.
+
+## Tavi
+
+Tavi is the biggest part of TAVRYN now: one continuous chat, by text or by voice, that stays off until a person turns it on.
+
+- It works with what is in the app. It adds a task, moves a meeting, finds a note. Every change shows as a card with Undo, and for more than three changes at once it asks first.
+- It can read what a person connects: chosen Telegram chats, iCloud Calendar, Google Calendar and Gmail. When someone asks for something in a chat, Tavi adds the task and says so. If something is unclear, it asks.
+- It remembers what matters, and shows it on a page of its own, where each fact can be corrected or forgotten.
 
 ## How it is built
 
 - The app is written in SwiftUI. Every change is saved on the phone first, so it works without a connection.
-- Sync is a protocol of its own: each field of a task merges on its own, so edits from two devices don't overwrite each other.
-- The server is NestJS on Fastify with PostgreSQL. Sign-in is with Apple or Google, and a deleted account can be restored for seven days.
-- Colours, type and spacing live in one design system and are generated straight into Swift. Its public site is [design.tavryn.uz](https://design.tavryn.uz).
-- Tavi, a small assistant with eight moods, already has its own tab. Talking to it comes later.
+- Sync is a protocol of its own: each field merges on its own, so edits from two devices don't overwrite each other. I wrote about it in [Offline-first sync, one field at a time](/blog/offline-first-sync-one-field-at-a-time/).
+- The server is NestJS on Fastify with PostgreSQL. Tavi runs there too, and for sync it is simply one more device: its changes arrive like those of a second phone, with the same Undo.
+- A message from outside can't give Tavi orders. The part that reads it can only suggest a task, an event or a note, and code checks the suggestion before anything is saved.
+- The note editor is a text view of my own on TextKit 2, because SwiftUI's editor can't hold a task card between two lines of text.
+- Colours, type and 210 components live in one design system, and its tokens are generated straight into Swift. It is open at [design.tavryn.uz](https://design.tavryn.uz).
 
-I build it the way I build everything now: I design and decide, AI agents help with the code, and every decision is written down before it is made.
+I build it the way I build everything now: I design and decide, AI agents help with the code, and the decisions are written down.
+
+## What changed on the way
+
+### Tasks only, then everything back
+
+By 10 December every section had its first screens. I cut the first release down to tasks and took the rest out completely, from the code and from the sync protocol, instead of hiding it. Then I rebuilt tasks from scratch and brought the calendar, projects and notes back one by one, each designed again before it was built. Notes, the last of them, returned on 22 December.
+
+### The assistant that told me everything
+
+I asked Tavi "What do you know about me?" and got its whole memory: servers, prices, other people, and a few words about me. Every fact it had went along with every message. Now it gets only what fits the question and looks up the rest when it needs it.
+
+### Uzbek, out loud
+
+In a live talk Tavi understood Uzbek poorly. The voice model listened and passed on what it had caught, so a word it misheard was lost before Tavi saw it. Now each question is also written down from the voice by a second model, and Tavi answers that text.
 
 ## Where it stands
 
-TAVRYN is in development. The app runs on my iPhone: the home screen with the day's tasks, search, settings, profile and sign-in. A staging server is being set up now. The next step is a test build that signs in on two phones and shows a task made on one of them on the other.
+TAVRYN is in development and is not in the App Store or TestFlight yet. What the first release needs is built, and it runs on my iPhone with a staging server. Still ahead are the production server, a test with one account on two phones, and a load test. Gmail is built too, but I haven't tried it with a real mailbox yet.
 
-The pictures below come from the design, so some show screens that arrive after the first release.
+The phones below show the app's screens from its design library. The tasks and people in them are made up.
